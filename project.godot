@@ -22,6 +22,7 @@ Itemregistry="*uid://dqwuwfdl50w88"
 
 [display]
 
+window/hdr/request_hdr_output=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -117,3 +118,4 @@ interact={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+viewport/hdr_2d=true

@@ -45,6 +45,7 @@ func apply_input(delta):
 	# Get the input direction and handle the movement/deceleration.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		player_input.jumping = false
 	if player_input.jumping == true and is_on_floor() and not lock_movement:
 		jump.rpc()
 		player_input.jumping = false
