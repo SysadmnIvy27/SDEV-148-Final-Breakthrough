@@ -1,6 +1,7 @@
 extends Control
 
 var gamepath : String
+const saves_path = "user://games"
 const game_types = {"debug" : {"path" : "res://levels/testing_level/testing_lvl.tscn"}}
 
 # menu ui elements
@@ -11,8 +12,19 @@ const game_types = {"debug" : {"path" : "res://levels/testing_level/testing_lvl.
 # multiplayer ui elements
 @onready var servers: Control = $servers
 @onready var serverlist: VBoxContainer = $servers/servers/Server_list/ScrollContainer/serverlist
+# game ui elements
+@onready var games: Control = $games
+@onready var gamelist: VBoxContainer = $games/games/game_list/ScrollContainer/gamelist
+# game creation elements
+@onready var world_creation: CenterContainer = $world_creation
+@onready var save_name: LineEdit = $world_creation/VBoxContainer/HBoxContainer/save_name
+@onready var world_type: OptionButton = $world_creation/VBoxContainer/HBoxContainer/world_type
+@onready var online_type: OptionButton = $world_creation/VBoxContainer/HBoxContainer/online_type
 
+
+# exported vars
 @export var entry_scene : PackedScene
+@export var game_entry_scene : PackedScene
 
 signal start_game
 
@@ -25,7 +37,15 @@ var max_clients : int = 4
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	listen_peer.bind(listen_port)
+	listen_peer.bind(listen_port) # sets up port to recieve server pings
+	# ensures the main menu is the only control showing regardless of which one is active in the editor
+	for child in get_children():
+		if child.is_class("Control"):
+			child.hide()
+	menu.show()
+	# add entries to world creation pane
+	for item in game_types:
+		world_type.add_item(item)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -59,12 +79,8 @@ func _process(delta: float) -> void:
 				add_entry(dict)
 
 func _on_debug_level_pressed() -> void:
-	peer = ENetMultiplayerPeer.new()
 	menu.hide()
-	loading.show()
-	peer.create_server(game_port, max_clients)
-	gamepath = game_types["debug"]["path"]
-	ResourceLoader.load_threaded_request(gamepath,"",true)
+	games.show()
 
 func _on_connect_pressed() -> void:
 	menu.hide()
@@ -73,6 +89,33 @@ func _on_connect_pressed() -> void:
 func _on_timer_load_timeout() -> void:
 	multiplayer.multiplayer_peer = peer
 	emit_signal("start_game",ResourceLoader.load_threaded_get(gamepath))
+	
+func create_game():
+	# load values from creation screen
+	var world_name : String = save_name.text
+	var online : String = online_type.get_item_text(online_type.get_selected_id())
+	var world : String = world_type.get_item_text(world_type.get_selected_id())
+	# check if world name is blank
+	if world_name.strip_edges() == "":
+		world_name = "New_World"
+	# check online mode
+	if online == "Online":
+		peer = ENetMultiplayerPeer.new()
+		peer.create_server(game_port, max_clients)
+	# create save file
+	"""
+	var game_config = ConfigFile.new()
+	game_config.set_value("world_name", world_name)
+	
+	
+	game_config.save(saves_path + "/" + world_name + "/" + "game_info.cfg")
+	"""
+	# load created game
+	world_creation.hide()
+	loading.show()
+	gamepath = game_types[world]["path"]
+	ResourceLoader.load_threaded_request(gamepath,"",true)
+	print("Creating world: " + world_name)
 
 func add_entry(data): # data = game_info = {"GameType" : game_type, "max_players" : max_players, "current_players" : num_players, "ip" : ip_address}
 	var entry = entry_scene.instantiate()
@@ -92,7 +135,21 @@ func join_game(ip : String, gametype : String):
 	gamepath = game_types[gametype]["path"]
 	ResourceLoader.load_threaded_request(gamepath,"",true)
 
-
-func _on_back_button_pressed() -> void:
+func _on_server_back_button_pressed() -> void:
 	servers.hide()
 	menu.show()
+
+func _on_games_back_button_pressed() -> void:
+	games.hide()
+	menu.show()
+
+func _on_create_game_cancel_pressed() -> void:
+	world_creation.hide()
+	games.show()
+
+func _on_new_game_pressed() -> void:
+	games.hide()
+	world_creation.show()
+
+func _on_create_game_pressed() -> void:
+	create_game()

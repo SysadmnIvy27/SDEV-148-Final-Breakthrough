@@ -22,7 +22,8 @@ func _ready() -> void:
 		# setup broadcast peer
 		broadcast_peer.set_broadcast_enabled(true)
 		broadcast_peer.set_dest_address("255.255.255.255",send_port)
-		ping()
+		if multiplayer.multiplayer_peer.get_class() == "ENetMultiplayerPeer": # sends pings if the player is in online mode
+			ping()
 		# adding player
 		add_player(1,player_spawn)
 		add_items()
