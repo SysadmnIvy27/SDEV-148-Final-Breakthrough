@@ -17,8 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameGlobals="*uid://blrs545d7a1pv"
 Itemregistry="*uid://dqwuwfdl50w88"
+GameGlobals="*uid://blrs545d7a1pv"
+SaveManager="*uid://djyqhkvu1ts68"
 
 [display]
 
@@ -33,6 +34,7 @@ project/assembly_name="Deep Space- Breakthrough"
 [global_group]
 
 items=""
+persistent=""
 
 [input]
 

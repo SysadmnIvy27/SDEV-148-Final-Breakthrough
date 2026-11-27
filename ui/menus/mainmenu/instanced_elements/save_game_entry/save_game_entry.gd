@@ -21,6 +21,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 func _on_load_button_pressed() -> void:
 	load_game.emit(data)
+
+func _on_delete_button_pressed() -> void:
+	remove_game.emit(data)

@@ -5,12 +5,15 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	change_scene_to_packed(mainmenu)
+	swap_to_main()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
+func swap_to_main():
+	change_scene_to_packed(mainmenu)
 
 func new_game(packscene : PackedScene):
 	call_deferred("change_scene_to_packed",packscene)
@@ -23,3 +26,5 @@ func change_scene_to_packed(packscene : PackedScene):
 	add_child(node)
 	if node.has_signal(&"start_game"):
 		node.start_game.connect(new_game)
+	if node.has_signal(&"return_to_menu"):
+		node.return_to_menu.connect(swap_to_main)

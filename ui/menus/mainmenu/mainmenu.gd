@@ -113,6 +113,13 @@ func create_game():
 	game_config.set_value("game_info","online_type", online)
 	DirAccess.make_dir_absolute(saves_path + "/" + world_name)
 	game_config.save(saves_path + "/" + world_name + "/" + "game_info.cfg")
+	# create list for save manager
+	var info_dict = {}
+	info_dict["save_name"] = world_name
+	info_dict["world_type"] = world
+	info_dict["online_mode"] = online
+	info_dict["dir_path"] = saves_path + "/" + world_name
+	SaveManager.current_save_data = info_dict
 	# load created game
 	world_creation.hide()
 	loading.show()
@@ -130,12 +137,12 @@ func get_games():
 		info_dict["save_name"] = config_file.get_value("game_info","world_name")
 		info_dict["world_type"] = config_file.get_value("game_info","world_type")
 		info_dict["online_mode"] = config_file.get_value("game_info","online_type")
+		info_dict["dir_path"] = saves_path + "/" + dir
 		print(info_dict)
 		var entry : SaveGameEntry = game_entry_scene.instantiate()
 		entry.game_name = info_dict["save_name"]
 		entry.world = info_dict["world_type"]
 		entry.online = info_dict["online_mode"]
-		info_dict["dir_path"] = saves_path + "/" + dir
 		entry.data = info_dict
 		entry.load_game.connect(load_game)
 		entry.remove_game.connect(delete_game)
@@ -160,6 +167,7 @@ func join_game(ip : String, gametype : String):
 	ResourceLoader.load_threaded_request(gamepath,"",true)
 
 func load_game(data : Dictionary):
+	SaveManager.current_save_data = data
 	if data["online_mode"] == "Online":
 		peer = ENetMultiplayerPeer.new()
 		peer.create_server(game_port,max_clients)
@@ -169,7 +177,7 @@ func load_game(data : Dictionary):
 	ResourceLoader.load_threaded_request(gamepath,"",true)
 
 func delete_game(data : Dictionary):
-	DirAccess.remove_absolute(data["dir_path"])
+	OS.move_to_trash(ProjectSettings.globalize_path(data["dir_path"]))
 	get_games()
 
 func _on_server_back_button_pressed() -> void:

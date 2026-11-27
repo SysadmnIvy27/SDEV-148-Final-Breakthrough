@@ -1,9 +1,16 @@
-extends Node
+extends Node3D
 class_name base_pickup
 
 @export var item_name = ""
 @export var attributes = {}
 @export var icon : Texture2D
+@export var persistent : bool = true
+
+func _ready() -> void:
+	if persistent:
+		add_to_group(&"persistent")
+	if !is_in_group(&"items"):
+		add_to_group(&"items")
 
 @rpc("any_peer","call_local")
 func pickup(entity):
@@ -12,3 +19,15 @@ func pickup(entity):
 	
 func on_use(_entity):
 	push_warning("on_use() is undefined for" + item_name + "and will do nothing when used, please redefine.")
+
+func save_entity() -> Dictionary:
+	var entity_info = {
+		"item_id" : item_name,
+		"position" : [global_position.x,global_position.y,global_position.z],
+		"rotation" : [rotation.x,rotation.y,rotation.z]
+	}
+	return entity_info
+
+func load_entity(data : Dictionary):
+	global_position = data["position"] as Vector3
+	rotation = data["rotation"] as Vector3

@@ -17,4 +17,9 @@ layout_mode = 2
 size_flags_horizontal = 10
 text = "Load"
 
+[node name="delete_button" type="Button" parent="." unique_id=1513165102]
+layout_mode = 2
+text = "Delete Save"
+
 [connection signal="pressed" from="load_button" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="delete_button" to="." method="_on_delete_button_pressed"]

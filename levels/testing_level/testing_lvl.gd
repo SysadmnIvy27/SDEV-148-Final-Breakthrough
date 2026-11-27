@@ -12,29 +12,37 @@ var num_players : int
 @onready var player_spawn: Marker3D = $Player_spawn
 @onready var inventory_manager: Node = $Game_Managers/inventory_manager
 @onready var item_spawner: MultiplayerSpawner = $MultiplayerSpawnerItems
+@onready var world_save_manager: WorldSaveManager = $Game_Managers/world_save_manager
 @export var game_type : String
+
+signal return_to_menu
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	add_spawnable_items()
+	add_spawnable_items() # adds items from autoload registry to multiplayer spawners
 	if multiplayer.is_server():
 		game_info = {"GameType" : game_type, "max_players" : max_players, "current_players" : num_players}
 		# setup broadcast peer
 		broadcast_peer.set_broadcast_enabled(true)
 		broadcast_peer.set_dest_address("255.255.255.255",send_port)
-		if multiplayer.multiplayer_peer.get_class() == "ENetMultiplayerPeer": # sends pings if the player is in online mode
+		# load game
+		await world_save_manager.load_world()
+		if multiplayer.multiplayer_peer.get_class() == "ENetMultiplayerPeer": # sends pings if the player is in online mode after the game has loaded
 			ping()
 		# adding player
 		add_player(1,player_spawn)
-		add_items()
 		multiplayer.peer_connected.connect(add_player)
 		multiplayer.peer_disconnected.connect(rem_player)
 	else:
 		set_process(false)
+		multiplayer.server_disconnected.connect(exit_game)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+	
+func exit_game():
+	return_to_menu.emit()
 
 func add_player(id, marker : Marker3D = null):
 	var target_pod = get_pod()
