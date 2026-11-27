@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cm0uyktqccyw"]
+
+[ext_resource type="Script" uid="uid://d2qco28ds3nbw" path="res://ui/menus/mainmenu/instanced_elements/save_game_entry/save_game_entry.gd" id="1_nme11"]
+
+[node name="SaveGameEntry" type="HBoxContainer" unique_id=1669319120]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("1_nme11")
+
+[node name="save_name" type="Label" parent="." unique_id=1936150594]
+layout_mode = 2
+text = "Default"
+
+[node name="load_button" type="Button" parent="." unique_id=1715566092]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Load"
+
+[connection signal="pressed" from="load_button" to="." method="_on_load_button_pressed"]

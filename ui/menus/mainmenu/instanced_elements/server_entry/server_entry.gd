@@ -1,3 +1,4 @@
+class_name ServerEntry
 extends HBoxContainer
 
 @onready var location: Label = $Location

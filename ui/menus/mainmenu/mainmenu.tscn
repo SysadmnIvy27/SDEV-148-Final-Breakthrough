@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cbaf5krunxc1h" path="res://ui/menus/mainmenu/mainmenu.gd" id="1_4qrq3"]
 [ext_resource type="PackedScene" uid="uid://kbp8gc6uad16" path="res://ui/menus/mainmenu/instanced_elements/server_entry/server_entry.tscn" id="2_x2qex"]
+[ext_resource type="PackedScene" uid="uid://cm0uyktqccyw" path="res://ui/menus/mainmenu/instanced_elements/save_game_entry/save_game_entry.tscn" id="3_xt7ww"]
 
 [node name="Mainmenu" type="Control" unique_id=1536854135]
 layout_mode = 3
@@ -12,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4qrq3")
 entry_scene = ExtResource("2_x2qex")
+game_entry_scene = ExtResource("3_xt7ww")
 
 [node name="menu" type="Control" parent="." unique_id=818539398]
 visible = false
@@ -48,7 +50,7 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Debug_level" type="Button" parent="menu/VBoxContainer" unique_id=1999329298]
+[node name="Load_Game" type="Button" parent="menu/VBoxContainer" unique_id=1999329298]
 layout_mode = 2
 text = "Load Game"
 
@@ -246,7 +248,7 @@ layout_mode = 2
 [node name="Timer_Load" type="Timer" parent="." unique_id=1709949072]
 one_shot = true
 
-[connection signal="pressed" from="menu/VBoxContainer/Debug_level" to="." method="_on_debug_level_pressed"]
+[connection signal="pressed" from="menu/VBoxContainer/Load_Game" to="." method="_on_load_game_pressed"]
 [connection signal="pressed" from="menu/VBoxContainer/Connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="games/games/World_Options/HBoxContainer/New_Game" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="games/games/World_Options/HBoxContainer/Games_back_button" to="." method="_on_games_back_button_pressed"]
