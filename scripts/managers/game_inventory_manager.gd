@@ -2,6 +2,7 @@ class_name GameInventoryManager
 extends Node
 
 @export var spawnpath : Node
+@export var save_manager : WorldSaveManager
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,7 +16,7 @@ func _process(delta: float) -> void:
 @rpc("any_peer")
 func pickup_entity(entity_name : String, target_entity : Node):
 	print("Item request recieved")
-	var entity
+	var entity : Node
 	for child in spawnpath.get_children():
 		if child.name == entity_name:
 			entity = child
@@ -23,3 +24,5 @@ func pickup_entity(entity_name : String, target_entity : Node):
 		var item_collected = target_entity.inventory_controller.add_item(entity)
 		if item_collected:
 			entity.queue_free()
+			await entity.tree_exited
+			save_manager.save_world()

@@ -23,9 +23,10 @@ game_type = "debug"
 
 [node name="Game_Managers" type="Node" parent="." unique_id=1871300750]
 
-[node name="inventory_manager" type="Node" parent="Game_Managers" unique_id=618099152 node_paths=PackedStringArray("spawnpath")]
+[node name="inventory_manager" type="Node" parent="Game_Managers" unique_id=618099152 node_paths=PackedStringArray("spawnpath", "save_manager")]
 script = ExtResource("4_8jedw")
 spawnpath = NodePath("../../Spawned_Nodes")
+save_manager = NodePath("../world_save_manager")
 
 [node name="world_save_manager" type="Node" parent="Game_Managers" unique_id=1168637734 node_paths=PackedStringArray("save_nodepath")]
 script = ExtResource("3_fm1sj")

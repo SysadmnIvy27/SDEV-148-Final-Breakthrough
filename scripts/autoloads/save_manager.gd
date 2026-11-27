@@ -11,7 +11,10 @@ func _process(delta: float) -> void:
 	pass
 
 func save_game(data : Dictionary):
-	pass
+	var json = JSON.stringify(data,"\t")
+	var file = FileAccess.open(current_save_data["dir_path"] + "/" + "save.json", FileAccess.WRITE)
+	file.store_string(json)
+	file.close()
 
 func load_game() -> Dictionary:
 	var saves = []
@@ -25,4 +28,5 @@ func load_game() -> Dictionary:
 	var json = JSON.new()
 	json.parse(content)
 	var data = json.data as Dictionary
+	print(data)
 	return data

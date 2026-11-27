@@ -29,5 +29,5 @@ func save_entity() -> Dictionary:
 	return entity_info
 
 func load_entity(data : Dictionary):
-	global_position = data["position"] as Vector3
-	rotation = data["rotation"] as Vector3
+	global_position = Vector3(data["position"][0],data["position"][1],data["position"][2])
+	rotation = Vector3(data["rotation"][0],data["rotation"][1],data["rotation"][2])
