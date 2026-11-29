@@ -14,8 +14,11 @@ var num_players : int
 @onready var item_spawner: MultiplayerSpawner = $MultiplayerSpawnerItems
 @onready var world_save_manager: WorldSaveManager = $Game_Managers/world_save_manager
 @export var game_type : String
+@onready var multiplayer_spawner_players: MultiplayerSpawner = $MultiplayerSpawnerPlayers
+@onready var world_spawn_manager: WorldSpawnManager = $Game_Managers/world_spawn_manager
 
 signal return_to_menu
+signal quit
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,15 +39,24 @@ func _ready() -> void:
 	else:
 		set_process(false)
 		multiplayer.server_disconnected.connect(exit_game)
+	client_side_setup()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 	
-func exit_game():
+func exit_game(): # exits back to main menu
+	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
+		world_save_manager.save_world()
+	multiplayer.multiplayer_peer.close()
 	return_to_menu.emit()
+	
+func quit_game():
+	if multiplayer.is_server():
+		world_save_manager.save_world()
+	quit.emit()
 
-func add_player(id, marker : Marker3D = null):
+func add_player(id : int, marker : Marker3D = null):
 	var target_pod = get_pod()
 	if target_pod != null:
 		marker = target_pod.spawn_marker
@@ -55,6 +67,7 @@ func add_player(id, marker : Marker3D = null):
 	player.inventory_manager = inventory_manager
 	player.player_id = id
 	player.global_transform = marker.global_transform
+	player.server_controlling = true
 	spawned_nodes.add_child(player)
 	print("Player Joined")
 	if marker != player_spawn:
@@ -62,12 +75,9 @@ func add_player(id, marker : Marker3D = null):
 		print("Pod triggered")
 		target_pod._on_player_join()
 	num_players += 1
-	#print(player.global_transform) for debug
-	#print(player_spawn.global_transform) for debug
 	
 func rem_player(id):
 	if !is_multiplayer_authority(): return
-	#print("Removing player with id: ", id) for debug
 	for child in spawned_nodes.get_children():
 		if child.name.to_int() == id:
 			child.queue_free()
@@ -78,12 +88,6 @@ func get_pod():
 		if pod.spawnable == true:
 			return pod
 	return null
-
-func add_items():
-	for item in items:
-		var item_scene = Itemregistry.item_dict[item]["packed_scene"].instantiate()
-		item_scene.global_transform = player_spawn.global_transform
-		spawned_nodes.add_child(item_scene, true)
 
 func add_spawnable_items():
 	for item in Itemregistry.item_dict:
@@ -96,3 +100,20 @@ func ping():
 		var serialized_info = JSON.stringify(game_info).to_utf8_buffer()
 		broadcast_peer.put_packet(serialized_info)
 		print("ping: " + str(game_info))
+
+func client_side_setup():
+	while spawned_nodes.get_children().is_empty():
+		print("Children: " + str(spawned_nodes.get_children()))
+		await get_tree().create_timer(1.0).timeout
+	var child_found = false
+	while !child_found:
+		for child in spawned_nodes.get_children():
+			if child.name.to_int() == multiplayer.get_unique_id():
+				print("found player on peer: " + str(multiplayer.get_unique_id()))
+				child_found = true
+				if child.name.to_int() == 1:
+					child.hud.save_game.connect(world_save_manager.save_world)
+					child.hud.admin_menu.spawn_item.connect(world_spawn_manager.admin_request_spawn)
+				child.hud.exit_to_main.connect(exit_game)
+				child.hud.quit_to_desk.connect(quit_game)
+				child.local_setup_complete = true

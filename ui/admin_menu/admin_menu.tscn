@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://slgjxq037764"]
+
+[ext_resource type="Script" uid="uid://dsas78qp1yqdj" path="res://ui/admin_menu/admin_menu.gd" id="1_mm1fu"]
+
+[node name="AdminMenu" type="Control" unique_id=1626388079]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm1fu")
+
+[node name="spawn_menu" type="Control" parent="." unique_id=2065345343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="spawn_menu" unique_id=802002909]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -189.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="spawn_menu/MarginContainer" unique_id=1909330600]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="spawn_menu/MarginContainer/VBoxContainer" unique_id=1518977501]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemList" type="ItemList" parent="spawn_menu/MarginContainer/VBoxContainer/ScrollContainer" unique_id=218983810]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="spawn_item" type="Button" parent="spawn_menu/MarginContainer/VBoxContainer" unique_id=935452352]
+layout_mode = 2
+text = "Spawn Selected Item"
+
+[connection signal="pressed" from="spawn_menu/MarginContainer/VBoxContainer/spawn_item" to="." method="_on_spawn_item_pressed"]

@@ -1,0 +1,70 @@
+class_name PlayerHud
+extends Control
+
+
+@onready var owner_player : Player = get_parent()
+# escape menu logic
+@onready var escape_menu: Control = $escape_menu
+@onready var save_button: Button = $escape_menu/VBoxContainer/save_button
+# console logic
+@onready var console: Control = $Console
+#admin menu logic
+@onready var admin_menu: Control = $AdminMenu
+# spawn_menu logic
+@onready var spawn_menu: Control = $AdminMenu/spawn_menu
+
+
+# signals
+signal save_game
+signal exit_to_main
+signal quit_to_desk
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	for child in get_children():
+		child.hide()
+	if get_multiplayer_authority() == multiplayer.get_unique_id():
+		set_process(true)
+	else:
+		set_process(false)
+		hide()
+	if !multiplayer.is_server():
+		save_button.disabled = true
+	admin_menu.player = owner_player
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if owner_player.server_controlling == true: return
+	if Input.is_action_just_pressed("escape"):
+		close_all()
+		owner_player.lock_movement = true
+		escape_menu.show()
+	if Input.is_action_just_pressed("console"):
+		close_all()
+		owner_player.lock_movement = true
+		GameGlobals.mouse_is_controling = false
+		console.show()
+	if Input.is_action_just_pressed("admin_menu"):
+		close_all()
+		owner_player.lock_movement = true
+		GameGlobals.mouse_is_controling = false
+		admin_menu.show()
+		spawn_menu.show()
+	if GameGlobals.mouse_is_controling:
+		close_all()
+		owner_player.lock_movement = false
+		
+func close_all():
+	for child in get_children():
+			child.hide()
+	admin_menu.close_all()
+	
+
+func _on_save_button_pressed() -> void:
+	save_game.emit()
+
+func _on_mainmenu_button_pressed() -> void:
+	exit_to_main.emit()
+
+func _on_quit_button_pressed() -> void:
+	quit_to_desk.emit()

@@ -25,4 +25,4 @@ func pickup_entity(entity_name : String, target_entity : Node):
 		if item_collected:
 			entity.queue_free()
 			await entity.tree_exited
-			save_manager.save_world()
+			print("Item collected and removed")

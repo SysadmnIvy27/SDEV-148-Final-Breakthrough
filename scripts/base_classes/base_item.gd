@@ -7,10 +7,11 @@ class_name base_pickup
 @export var persistent : bool = true
 
 func _ready() -> void:
+	print("Running ready on: " + item_name)
 	if persistent:
-		add_to_group(&"persistent")
+		add_to_group(&"persistent", true)
 	if !is_in_group(&"items"):
-		add_to_group(&"items")
+		add_to_group(&"items", true)
 
 @rpc("any_peer","call_local")
 func pickup(entity):

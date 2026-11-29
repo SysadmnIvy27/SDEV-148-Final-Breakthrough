@@ -16,7 +16,6 @@ entry_scene = ExtResource("2_x2qex")
 game_entry_scene = ExtResource("3_xt7ww")
 
 [node name="menu" type="Control" parent="." unique_id=818539398]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,6 +56,20 @@ text = "Load Game"
 [node name="Connect" type="Button" parent="menu/VBoxContainer" unique_id=1677534797]
 layout_mode = 2
 text = "Connect to multiplayer game"
+
+[node name="Exit_button" type="Button" parent="menu" unique_id=1088902545]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = -31.0
+offset_right = 21.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Quit"
 
 [node name="games" type="Control" parent="." unique_id=1677477129]
 visible = false
@@ -250,6 +263,7 @@ one_shot = true
 
 [connection signal="pressed" from="menu/VBoxContainer/Load_Game" to="." method="_on_load_game_pressed"]
 [connection signal="pressed" from="menu/VBoxContainer/Connect" to="." method="_on_connect_pressed"]
+[connection signal="pressed" from="menu/Exit_button" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="games/games/World_Options/HBoxContainer/New_Game" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="games/games/World_Options/HBoxContainer/Games_back_button" to="." method="_on_games_back_button_pressed"]
 [connection signal="pressed" from="world_creation/VBoxContainer/HBoxContainer2/create_game" to="." method="_on_create_game_pressed"]

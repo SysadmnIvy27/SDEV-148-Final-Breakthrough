@@ -81,15 +81,13 @@ You must fight your way through automated defense systems and infected to reach 
 
 ## Systems (to add, in order of priority):
 - [x] Item database
-- [ ] Saveload system (Basic)
+- [x] Saveload system (Basic)
 - [ ] Inventory system
 - [ ] Asteroid system
 - [ ] Point defense system
-- [ ] Requirements system
+- [ ] Requirements system / Quest system
 - [ ] Lighting
-- [ ] Quest system
-- [ ] Save / Load
-- [ ] Storage
+- [ ] Storage (ship)
 - [ ] Mining?
 - [ ] Crafting
 - [ ] Energy

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://drc7ytux013te"]
+
+[ext_resource type="Script" uid="uid://dklt0e26pbcxi" path="res://ui/hud/hud.gd" id="1_xmswo"]
+[ext_resource type="PackedScene" uid="uid://bfxqryocya3ko" path="res://ui/console/console.tscn" id="2_4d6w6"]
+[ext_resource type="PackedScene" uid="uid://slgjxq037764" path="res://ui/admin_menu/admin_menu.tscn" id="3_e0nub"]
+
+[node name="Hud" type="Control" unique_id=1449786037]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xmswo")
+
+[node name="escape_menu" type="Control" parent="." unique_id=124793884]
+visible = false
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="escape_menu" unique_id=595850022]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -101.0
+offset_right = 131.0
+grow_vertical = 0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="save_button" type="Button" parent="escape_menu/VBoxContainer" unique_id=105173072]
+layout_mode = 2
+text = "Quick save"
+
+[node name="mainmenu_button" type="Button" parent="escape_menu/VBoxContainer" unique_id=1309195159]
+layout_mode = 2
+text = "Return to menu"
+
+[node name="quit_button" type="Button" parent="escape_menu/VBoxContainer" unique_id=1426241099]
+layout_mode = 2
+text = "Quit to desktop"
+
+[node name="Console" parent="." unique_id=1895677704 instance=ExtResource("2_4d6w6")]
+visible = false
+layout_mode = 1
+
+[node name="AdminMenu" parent="." unique_id=1626388079 instance=ExtResource("3_e0nub")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="escape_menu/VBoxContainer/save_button" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="escape_menu/VBoxContainer/mainmenu_button" to="." method="_on_mainmenu_button_pressed"]
+[connection signal="pressed" from="escape_menu/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
+
+[editable path="AdminMenu"]

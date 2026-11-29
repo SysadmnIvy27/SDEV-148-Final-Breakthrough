@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://hy7g4yfm6bcj" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://cvpufyf01s0or" path="res://player/input_synchronizer.gd" id="2_rkbax"]
 [ext_resource type="Script" uid="uid://bal27uhjywcw1" path="res://scripts/components/inventory_manager.gd" id="3_g1dw6"]
+[ext_resource type="PackedScene" uid="uid://drc7ytux013te" path="res://ui/hud/hud.tscn" id="4_yw30f"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_oul6g"]
 properties/0/path = NodePath(".:position")
@@ -26,6 +27,9 @@ properties/5/replication_mode = 1
 properties/6/path = NodePath("inventory_controller:inventory")
 properties/6/spawn = true
 properties/6/replication_mode = 1
+properties/7/path = NodePath(".:server_controlling")
+properties/7/spawn = true
+properties/7/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rkbax"]
 properties/0/path = NodePath("InputSynchronizer:motion")
@@ -125,3 +129,8 @@ text = "Press 'lmb' to pick up."
 [node name="inventory_controller" type="Node" parent="." unique_id=271264142]
 script = ExtResource("3_g1dw6")
 debug = true
+
+[node name="Hud" parent="." unique_id=1449786037 instance=ExtResource("4_yw30f")]
+
+[node name="item_spawn" type="Marker3D" parent="." unique_id=242928140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -2)

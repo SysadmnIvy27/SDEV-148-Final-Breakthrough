@@ -49,7 +49,6 @@ func _process(_delta: float) -> void:
 				pickup_request(entity_name)
 			else:
 				pickup_request.rpc_id(1,entity_name)
-#			inventory_manager.pickup_entity.rpc(entity, player)
 	else:
 		helper_label.hide()
 	

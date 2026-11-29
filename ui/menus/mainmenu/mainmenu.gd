@@ -27,6 +27,7 @@ const game_types = {"debug" : {"path" : "res://levels/testing_level/testing_lvl.
 @export var game_entry_scene : PackedScene
 
 signal start_game
+signal quit
 
 var peer : MultiplayerPeer =  OfflineMultiplayerPeer.new()
 var listen_peer = PacketPeerUDP.new()
@@ -198,3 +199,6 @@ func _on_new_game_pressed() -> void:
 
 func _on_create_game_pressed() -> void:
 	create_game()
+
+func _on_exit_button_pressed() -> void:
+	quit.emit()

@@ -7,18 +7,22 @@ extends CharacterBody3D
 @onready var server_sync : MultiplayerSynchronizer = $MultiplayerSynchronizer
 @onready var player_input : PlayerInputSyncronizer = $InputSynchronizer
 @onready var inventory_controller: Node = $inventory_controller
+@onready var hud: PlayerHud = $Hud
+@onready var item_spawn: Marker3D = $item_spawn
 
 @export var current_speed = 5.0
 @export var deceleration = 2.0
 @export var mouse_sensivity = GameGlobals.mouse_sens
+@export var server_controlling = false
 @export var lock_movement = false
 @export var lock_interaction = false
+@export var local_setup_complete = false
 @export var inventory_manager : GameInventoryManager
 @export var player_id: int = 1:
 	set(value):
 		player_id = value
 		$InputSynchronizer.set_multiplayer_authority(value)
-	
+		$Hud.set_multiplayer_authority(value)
 	
 const walk_speed = 5.0
 const sprint_speed = 8.0
@@ -34,7 +38,7 @@ func _ready() -> void:
 	player_input.inventory_manager = inventory_manager
 	
 func _physics_process(delta: float) -> void:
-	if multiplayer.is_server():
+	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
 		apply_input(delta)
 	
 func apply_input(delta):

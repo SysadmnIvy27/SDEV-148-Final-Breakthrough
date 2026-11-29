@@ -2,7 +2,7 @@ extends Node3D
 
 @export var spawnable : bool = true
 @export var spawn_marker : Marker3D
-@export var spawned_player : CharacterBody3D
+@export var spawned_player : Player
 @export var anim : AnimationPlayer
 @export var interior_collision : Area3D
 
@@ -22,6 +22,7 @@ func _on_player_join():
 	anim.play(&"open")
 	await anim.animation_finished
 	spawned_player.lock_movement = false
+	spawned_player.server_controlling = false
 	await get_tree().create_timer(4).timeout
 	spawned_player = null
 	
