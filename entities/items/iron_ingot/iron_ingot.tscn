@@ -48,7 +48,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_n6hpw")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l3ho0"]
-size = Vector3(0.6, 0.1, 0.2)
+size = Vector3(0.6, 0.2, 0.2)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_x2qal"]
 properties/0/path = NodePath(".:position")
@@ -71,6 +71,7 @@ mesh = SubResource("ArrayMesh_ttcgm")
 surface_material_override/0 = ExtResource("2_0i6w2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1176433403 groups=["items"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.050000004, 0)
 shape = SubResource("BoxShape3D_l3ho0")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1618993035]

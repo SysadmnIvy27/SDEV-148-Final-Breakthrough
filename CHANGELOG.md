@@ -1,5 +1,14 @@
 # Changelog
 
+## update 11/29/26
+- save load system added and functional for items only
+- save games added
+- game creation and managment screen added
+- item spawning system added
+- local player setup functionality added
+- player hud partially added
+- server_controlling state added to player which allows for the server to take full control of the player (lock movement, lock hud controls, etc.)
+
 ## v0.2.0
 - added local server recognition with timeout support and live updates
 - full multiplayer support planned in next update

@@ -82,6 +82,9 @@ func rem_player(id):
 		if child.name.to_int() == id:
 			child.queue_free()
 			num_players -= 1
+	for pod in $Spawn_Points.get_children():
+		if pod.spawned_player_id.name.to_int() == id:
+			pod._on_player_leave()
 
 func get_pod():
 	for pod in $Spawn_Points.get_children():
