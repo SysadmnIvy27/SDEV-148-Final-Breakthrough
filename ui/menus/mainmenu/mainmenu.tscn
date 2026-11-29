@@ -261,6 +261,9 @@ layout_mode = 2
 [node name="Timer_Load" type="Timer" parent="." unique_id=1709949072]
 one_shot = true
 
+[node name="Delete_World_Dialogue" type="ConfirmationDialog" parent="." unique_id=1111605331]
+always_on_top = true
+
 [connection signal="pressed" from="menu/VBoxContainer/Load_Game" to="." method="_on_load_game_pressed"]
 [connection signal="pressed" from="menu/VBoxContainer/Connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="menu/Exit_button" to="." method="_on_exit_button_pressed"]

@@ -20,6 +20,7 @@ const game_types = {"debug" : {"path" : "res://levels/testing_level/testing_lvl.
 @onready var save_name: LineEdit = $world_creation/VBoxContainer/HBoxContainer/save_name
 @onready var world_type: OptionButton = $world_creation/VBoxContainer/HBoxContainer/world_type
 @onready var online_type: OptionButton = $world_creation/VBoxContainer/HBoxContainer/online_type
+@onready var delete_world_confirm: ConfirmationDialog = $Delete_World_Dialogue
 
 
 # exported vars
@@ -178,8 +179,13 @@ func load_game(data : Dictionary):
 	ResourceLoader.load_threaded_request(gamepath,"",true)
 
 func delete_game(data : Dictionary):
-	OS.move_to_trash(ProjectSettings.globalize_path(data["dir_path"]))
-	get_games()
+	delete_world_confirm.dialog_text = "Are you sure you want to delete " + data["save_name"]
+	var delete_call : Callable = Callable(self,"_on_delete_world_dialogue_confirmed")
+	if delete_world_confirm.is_connected("confirmed", delete_call):
+		delete_world_confirm.confirmed.disconnect(delete_call)
+	delete_world_confirm.confirmed.connect(delete_call.bind(data))
+	delete_world_confirm.show()
+	
 
 func _on_server_back_button_pressed() -> void:
 	servers.hide()
@@ -202,3 +208,7 @@ func _on_create_game_pressed() -> void:
 
 func _on_exit_button_pressed() -> void:
 	quit.emit()
+
+func _on_delete_world_dialogue_confirmed(data : Dictionary) -> void:
+	OS.move_to_trash(ProjectSettings.globalize_path(data["dir_path"]))
+	get_games()

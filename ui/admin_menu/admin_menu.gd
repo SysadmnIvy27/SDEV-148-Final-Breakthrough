@@ -27,4 +27,3 @@ func _on_spawn_item_pressed() -> void:
 		var item = item_list.get_item_text(item_list.get_selected_items()[0])
 		print("Requesting item: " + item)
 		spawn_item.emit(player, item)
-	item_list.deselect_all()
