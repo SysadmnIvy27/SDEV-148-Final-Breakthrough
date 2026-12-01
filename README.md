@@ -20,10 +20,10 @@
 ## Roadmap / Systems (to add, in order of priority):
 - [x] Item database
 - [x] Saveload system (Basic)
-- [ ] Inventory system
+- [ ] Inventory system (graphical portion)
 - [ ] Storage (ship inventory)
 - [ ] Asteroid system
-- [ ] Point defense system (Mining)
+- [ ] Point defense system (Mining railguns)
 - [ ] Ui
 - [ ] Requirements system / Quest system
 - [ ] Lighting
