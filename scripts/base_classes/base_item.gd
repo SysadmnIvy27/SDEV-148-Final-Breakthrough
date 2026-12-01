@@ -1,4 +1,4 @@
-extends Node3D
+extends RigidBody3D
 class_name base_pickup
 
 @export var item_name = ""
@@ -8,6 +8,7 @@ class_name base_pickup
 
 func _ready() -> void:
 	print("Running ready on: " + item_name)
+	can_sleep = false
 	if persistent:
 		add_to_group(&"persistent", true)
 	if !is_in_group(&"items"):

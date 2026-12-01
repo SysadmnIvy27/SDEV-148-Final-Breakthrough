@@ -38,7 +38,8 @@ func _ready() -> void:
 	player_input.inventory_manager = inventory_manager
 	
 func _physics_process(delta: float) -> void:
-	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
+	if multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED: return
+	if multiplayer.is_server():
 		apply_input(delta)
 	
 func apply_input(delta):

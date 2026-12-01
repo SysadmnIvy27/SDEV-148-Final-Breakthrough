@@ -15,7 +15,7 @@ func _ready() -> void:
 	item_list.sort_items_by_text()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func close_all():

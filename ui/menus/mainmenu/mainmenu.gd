@@ -53,7 +53,7 @@ func _ready() -> void:
 		DirAccess.make_dir_absolute(saves_path)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if loading.visible:
 		var progress : Array = []
 		var status = ResourceLoader.load_threaded_get_status(gamepath ,progress)

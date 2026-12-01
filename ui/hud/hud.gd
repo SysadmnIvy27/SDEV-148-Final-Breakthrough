@@ -12,6 +12,8 @@ extends Control
 @onready var admin_menu: Control = $AdminMenu
 # spawn_menu logic
 @onready var spawn_menu: Control = $AdminMenu/spawn_menu
+# inventory logic
+@onready var inventory_menu: Control = $inventory_menu
 
 
 # signals
@@ -33,7 +35,7 @@ func _ready() -> void:
 	admin_menu.player = owner_player
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if owner_player.server_controlling == true: return
 	if Input.is_action_just_pressed("escape"):
 		close_all()
@@ -50,6 +52,11 @@ func _process(delta: float) -> void:
 		GameGlobals.mouse_is_controling = false
 		admin_menu.show()
 		spawn_menu.show()
+	if Input.is_action_just_pressed("inventory"):
+		close_all()
+		owner_player.lock_movement = true
+		GameGlobals.mouse_is_controling = false
+		inventory_menu.show()
 	if GameGlobals.mouse_is_controling:
 		close_all()
 		owner_player.lock_movement = false

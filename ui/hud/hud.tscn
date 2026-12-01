@@ -51,6 +51,11 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
+[node name="inventory_menu" type="Control" parent="." unique_id=823404028]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [connection signal="pressed" from="escape_menu/VBoxContainer/save_button" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="escape_menu/VBoxContainer/mainmenu_button" to="." method="_on_mainmenu_button_pressed"]
 [connection signal="pressed" from="escape_menu/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]

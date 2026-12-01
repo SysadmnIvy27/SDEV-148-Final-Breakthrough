@@ -11,7 +11,7 @@ func _ready() -> void:
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func load_world():
@@ -33,5 +33,6 @@ func save_world():
 		if child.is_in_group("persistent") and child.is_in_group("items"):
 			save_data["items"].append(child.save_entity())
 	SaveManager.save_game(save_data)
+	saving_complete.emit()
 	print(save_data)
 	print("World Saved")

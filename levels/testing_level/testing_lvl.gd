@@ -46,9 +46,12 @@ func _process(_delta: float) -> void:
 	pass
 	
 func exit_game(): # exits back to main menu
-	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
+	if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED and multiplayer.is_server():
 		world_save_manager.save_world()
+	for peer : int in multiplayer.get_peers():
+		multiplayer.multiplayer_peer.disconnect_peer(peer, true)
 	multiplayer.multiplayer_peer.close()
+	await get_tree().create_timer(1).timeout
 	return_to_menu.emit()
 	
 func quit_game():

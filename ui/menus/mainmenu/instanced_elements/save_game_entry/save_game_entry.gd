@@ -17,10 +17,6 @@ signal remove_game
 func _ready() -> void:
 	save_name.text = game_name
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 func _on_load_button_pressed() -> void:
 	load_game.emit(data)
 
