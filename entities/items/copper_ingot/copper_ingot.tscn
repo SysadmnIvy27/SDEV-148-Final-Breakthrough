@@ -2,11 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cuvs27dr26qjp" path="res://scripts/templates/base_item.gd" id="1_lli1a"]
 [ext_resource type="Material" uid="uid://ca1j4iie25ymr" path="res://assets/materials/copper.tres" id="2_lli1a"]
-[ext_resource type="Texture2D" uid="uid://cxyb6v3fa7eww" path="res://assets/textures/ingots.png" id="2_rr5nx"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b1ji6"]
-atlas = ExtResource("2_rr5nx")
-region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qko4x"]
 resource_name = "material_0"
@@ -60,8 +55,7 @@ properties/1/replication_mode = 1
 
 [node name="CopperIngot" type="RigidBody3D" unique_id=271698219]
 script = ExtResource("1_lli1a")
-item_name = "copper_ingot"
-icon = SubResource("AtlasTexture_b1ji6")
+persistent = null
 
 [node name="root" type="Node3D" parent="." unique_id=1926466307]
 

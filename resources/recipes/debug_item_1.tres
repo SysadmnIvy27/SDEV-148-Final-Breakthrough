@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://dssjit3pmt7op"]
+
+[ext_resource type="Script" uid="uid://c1bqh5sfq033n" path="res://scripts/resource_scripts/recipe.gd" id="1_jd0aw"]
+
+[resource]
+script = ExtResource("1_jd0aw")
+result_item = "debug_item"
+metadata/_custom_type_script = "uid://c1bqh5sfq033n"

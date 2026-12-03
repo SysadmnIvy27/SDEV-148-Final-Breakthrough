@@ -1,13 +1,11 @@
 extends RigidBody3D
 class_name base_pickup
 
-@export var item_name = ""
-@export var attributes = {}
-@export var icon : Texture2D
+@export var resource : BaseItemInfo
 @export var persistent : bool = true
 
 func _ready() -> void:
-	print("Running ready on: " + item_name)
+	print("Running ready on: " + resource.item_name)
 	can_sleep = false
 	if persistent:
 		add_to_group(&"persistent", true)
@@ -16,15 +14,15 @@ func _ready() -> void:
 
 @rpc("any_peer","call_local")
 func pickup(entity):
-	entity.add_item(item_name)
+	entity.add_item(resource.item_name)
 	queue_free()
 	
 func on_use(_entity):
-	push_warning("on_use() is undefined for" + item_name + "and will do nothing when used, please redefine.")
+	push_warning("on_use() is undefined for" + resource.item_name + "and will do nothing when used, please redefine.")
 
 func save_entity() -> Dictionary:
 	var entity_info = {
-		"item_id" : item_name,
+		"item_id" : resource.item_name,
 		"position" : [global_position.x,global_position.y,global_position.z],
 		"rotation" : [rotation.x,rotation.y,rotation.z]
 	}
