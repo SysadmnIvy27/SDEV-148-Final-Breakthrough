@@ -31,6 +31,9 @@ func save_entity() -> Dictionary:
 	return entity_info
 
 func load_entity(data : Dictionary):
-	amount = data["amount"]
+	if data.has("amount"): # for fixing old saves before amounts were created
+		amount = data["amount"]
+	else:
+		amount = 1
 	global_position = Vector3(data["position"][0],data["position"][1],data["position"][2])
 	rotation = Vector3(data["rotation"][0],data["rotation"][1],data["rotation"][2])
