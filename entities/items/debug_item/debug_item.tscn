@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c4r8idaqt15hb"]
 
-[ext_resource type="Script" uid="uid://kwfhwyhqcqja" path="res://entities/items/debug_item/debug_item.gd" id="1_8j6jw"]
-[ext_resource type="Texture2D" uid="uid://isftmlcjyjgk" path="res://assets/textures/debug_item_icon.png" id="2_i1lbj"]
+[ext_resource type="Script" uid="uid://cuvs27dr26qjp" path="res://scripts/templates/base_item.gd" id="1_8j6jw"]
+[ext_resource type="Resource" uid="uid://b1y10hcmkv40l" path="res://entities/items/debug_item/debug_item.tres" id="2_i1lbj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_65ikl"]
 resource_name = "material_0"
@@ -58,8 +58,7 @@ properties/1/replication_mode = 1
 [node name="DebugItem" type="RigidBody3D" unique_id=772286676 groups=["items"]]
 mass = 0.2
 script = ExtResource("1_8j6jw")
-item_name = "debug_item"
-icon = ExtResource("2_i1lbj")
+resource = ExtResource("2_i1lbj")
 
 [node name="root" type="Node3D" parent="." unique_id=559397626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.046875, 0)

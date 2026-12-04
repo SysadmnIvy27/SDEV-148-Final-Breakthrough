@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BaseItemInfo" format=3 uid="uid://da0pkdw0joq2g"]
+
+[ext_resource type="Script" uid="uid://d20c57gldg1ge" path="res://scripts/resource_scripts/base_item_info.gd" id="1_omo2d"]
+[ext_resource type="Texture2D" uid="uid://cxyb6v3fa7eww" path="res://assets/textures/ingots.png" id="2_r35ag"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r35ag"]
+atlas = ExtResource("2_r35ag")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_omo2d")
+item_name = "gold_ingot"
+display_name = "Gold Ingot"
+texture = SubResource("AtlasTexture_r35ag")
+metadata/_custom_type_script = "uid://d20c57gldg1ge"

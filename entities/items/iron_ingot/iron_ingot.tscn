@@ -2,11 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cuvs27dr26qjp" path="res://scripts/templates/base_item.gd" id="1_lxm4q"]
 [ext_resource type="Material" uid="uid://2jegsjktlw0c" path="res://assets/materials/iron.tres" id="2_0i6w2"]
-[ext_resource type="Texture2D" uid="uid://cxyb6v3fa7eww" path="res://assets/textures/ingots.png" id="2_l3ho0"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vi5wo"]
-atlas = ExtResource("2_l3ho0")
-region = Rect2(64, 0, 32, 32)
+[ext_resource type="Resource" uid="uid://bursg2eh8px0t" path="res://entities/items/iron_ingot/iron_ingot.tres" id="2_l3ho0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qko4x"]
 resource_name = "material_0"
@@ -60,8 +56,7 @@ properties/1/replication_mode = 1
 
 [node name="iron_ingot" type="RigidBody3D" unique_id=136160313 groups=["items", "persistent"]]
 script = ExtResource("1_lxm4q")
-item_name = "iron_ingot"
-icon = SubResource("AtlasTexture_vi5wo")
+resource = ExtResource("2_l3ho0")
 
 [node name="mesh" type="Node3D" parent="." unique_id=300881266]
 

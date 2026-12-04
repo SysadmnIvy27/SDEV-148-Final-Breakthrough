@@ -23,11 +23,11 @@ func _process(_delta: float) -> void:
 
 @rpc("authority","call_remote")
 func add_item(item : Node) -> bool:
-	if item.item_name in Itemregistry.item_dict: # checks to see if the item exists in the game items dictionary
+	if item.resource.item_name in Itemregistry.item_dict: # checks to see if the item exists in the game items dictionary
 		var added_item = false
 		for slot in inventory:
-			if inventory[slot]["item"] == item.item_name and not added_item:
-				inventory[slot]["amount"] += 1
+			if inventory[slot]["item"] == item.resource.item_name and not added_item:
+				inventory[slot]["amount"] += item.amount
 				added_item = true
 				if debug:
 					print(inventory)
@@ -35,8 +35,8 @@ func add_item(item : Node) -> bool:
 		if not added_item:
 			for slot in inventory:
 				if inventory[slot]["item"] == "":
-					inventory[slot]["item"] = item.item_name
-					inventory[slot]["amount"] += 1
+					inventory[slot]["item"] = item.resource.item_name
+					inventory[slot]["amount"] += item.amount
 					if debug:
 						print(inventory)
 					return true

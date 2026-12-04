@@ -45,6 +45,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
+[node name="amount_set" type="SpinBox" parent="spawn_menu/MarginContainer/VBoxContainer" unique_id=787668912]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+
 [node name="spawn_item" type="Button" parent="spawn_menu/MarginContainer/VBoxContainer" unique_id=935452352]
 layout_mode = 2
 text = "Spawn Selected Item"

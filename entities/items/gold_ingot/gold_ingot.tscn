@@ -2,11 +2,7 @@
 
 [ext_resource type="Material" uid="uid://d0wmmlw4ipog8" path="res://assets/materials/gold.tres" id="1_0oqww"]
 [ext_resource type="Script" uid="uid://cuvs27dr26qjp" path="res://scripts/templates/base_item.gd" id="1_g57yf"]
-[ext_resource type="Texture2D" uid="uid://cxyb6v3fa7eww" path="res://assets/textures/ingots.png" id="2_y4uca"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jkrln"]
-atlas = ExtResource("2_y4uca")
-region = Rect2(32, 0, 32, 32)
+[ext_resource type="Resource" uid="uid://da0pkdw0joq2g" path="res://entities/items/gold_ingot/gold_ingot.tres" id="2_y4uca"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qko4x"]
 resource_name = "material_0"
@@ -60,8 +56,7 @@ properties/1/replication_mode = 1
 
 [node name="gold_ingot" type="RigidBody3D" unique_id=136160313]
 script = ExtResource("1_g57yf")
-item_name = "gold_ingot"
-icon = SubResource("AtlasTexture_jkrln")
+resource = ExtResource("2_y4uca")
 
 [node name="mesh" type="Node3D" parent="." unique_id=300881266]
 

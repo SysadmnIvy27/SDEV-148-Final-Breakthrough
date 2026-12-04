@@ -2,6 +2,7 @@ extends Control
 
 #spawn_menu section
 @onready var item_list: ItemList = $spawn_menu/MarginContainer/VBoxContainer/ScrollContainer/ItemList
+@onready var amount_set: SpinBox = $spawn_menu/MarginContainer/VBoxContainer/amount_set
 @onready var spawn_menu: Control = $spawn_menu
 
 @export var player : Player
@@ -26,4 +27,4 @@ func _on_spawn_item_pressed() -> void:
 	if item_list.is_anything_selected() == true:
 		var item = item_list.get_item_text(item_list.get_selected_items()[0])
 		print("Requesting item: " + item)
-		spawn_item.emit(player, item)
+		spawn_item.emit(player, item, amount_set.value)

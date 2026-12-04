@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BaseItemInfo" format=3 uid="uid://onedjbsbsyga"]
+
+[ext_resource type="Script" uid="uid://d20c57gldg1ge" path="res://scripts/resource_scripts/base_item_info.gd" id="1_vwlal"]
+[ext_resource type="Texture2D" uid="uid://cxyb6v3fa7eww" path="res://assets/textures/ingots.png" id="2_rjw0x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhtd8"]
+atlas = ExtResource("2_rjw0x")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_vwlal")
+item_name = "copper_ingot"
+display_name = "Copper Ingot"
+texture = SubResource("AtlasTexture_nhtd8")
+metadata/_custom_type_script = "uid://d20c57gldg1ge"

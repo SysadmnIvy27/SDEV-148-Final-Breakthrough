@@ -1,7 +1,8 @@
 extends RigidBody3D
-class_name base_pickup
+class_name base_item
 
 @export var resource : BaseItemInfo
+@export var amount : int = 1
 @export var persistent : bool = true
 
 func _ready() -> void:
@@ -23,11 +24,13 @@ func on_use(_entity):
 func save_entity() -> Dictionary:
 	var entity_info = {
 		"item_id" : resource.item_name,
+		"amount" : amount,
 		"position" : [global_position.x,global_position.y,global_position.z],
 		"rotation" : [rotation.x,rotation.y,rotation.z]
 	}
 	return entity_info
 
 func load_entity(data : Dictionary):
+	amount = data["amount"]
 	global_position = Vector3(data["position"][0],data["position"][1],data["position"][2])
 	rotation = Vector3(data["rotation"][0],data["rotation"][1],data["rotation"][2])

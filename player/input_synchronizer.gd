@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 	else:
 		sprinting = false
 	if interact_ray.is_colliding() and interact_ray.get_collider().is_in_group("items"):
+		helper_label.text = "Press LMB to pick up: " + Itemregistry.item_dict[interact_ray.get_collider().resource.item_name]["display_name"] + " " + "(" + str(interact_ray.get_collider().amount) + ")"
 		helper_label.show()
 		if Input.is_action_just_pressed("interact"):
 			var entity_name : String = interact_ray.get_collider().name

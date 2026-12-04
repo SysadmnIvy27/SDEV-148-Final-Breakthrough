@@ -1,1 +1,1 @@
-extends base_pickup
+extends base_item

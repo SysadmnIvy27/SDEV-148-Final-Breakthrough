@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BaseItemInfo" format=3 uid="uid://b1y10hcmkv40l"]
+
+[ext_resource type="Script" uid="uid://d20c57gldg1ge" path="res://scripts/resource_scripts/base_item_info.gd" id="1_q5agi"]
+[ext_resource type="Texture2D" uid="uid://isftmlcjyjgk" path="res://assets/textures/debug_item_icon.png" id="2_dmp3s"]
+
+[resource]
+script = ExtResource("1_q5agi")
+item_name = "debug_item"
+display_name = "Debug Item"
+texture = ExtResource("2_dmp3s")
+metadata/_custom_type_script = "uid://d20c57gldg1ge"
