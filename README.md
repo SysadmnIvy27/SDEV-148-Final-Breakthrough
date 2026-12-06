@@ -23,7 +23,7 @@
 - [ ] Inventory system (graphical portion)
 - [ ] Storage (ship inventory)
 - [ ] Asteroid system
-- [ ] Point defense system (Mining railguns)
+- [ ] Point defense system (Argon Lasers)
 - [ ] Ui
 - [ ] Requirements system / Quest system
 - [ ] Lighting
@@ -37,3 +37,4 @@
 ## Ideas
 - debug items (target, various controllable markers)
 - upgrades / tech tree / skill tree
+- Argon lasers: lite fire mode = minimal energy use, slow, efficent, high power mode = instant asteroid destruction, fast, decent recharge time, inefficent (-20 to -40 % yield)

@@ -2,6 +2,7 @@ extends Node
 
 var mouse_sens = 0.4
 var mouse_is_controling = false
+var interaction_material : Material = load("res://assets/materials/interaction_material.tres")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

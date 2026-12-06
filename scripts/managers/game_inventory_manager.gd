@@ -2,7 +2,6 @@ class_name GameInventoryManager
 extends Node
 
 @export var spawnpath : Node
-@export var save_manager : WorldSaveManager
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

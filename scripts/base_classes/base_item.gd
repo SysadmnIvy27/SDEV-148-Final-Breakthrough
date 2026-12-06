@@ -3,15 +3,35 @@ class_name base_item
 
 @export var resource : BaseItemInfo
 @export var amount : int = 1
+@export var mesh : MeshInstance3D
 @export var persistent : bool = true
+var interacting = false
+var VisualInteractionBox : MeshInstance3D
 
 func _ready() -> void:
+	VisualInteractionBox = MeshInstance3D.new()
+	add_child(VisualInteractionBox)
+	VisualInteractionBox.hide()
 	print("Running ready on: " + resource.item_name)
 	can_sleep = false
 	if persistent:
 		add_to_group(&"persistent", true)
 	if !is_in_group(&"items"):
 		add_to_group(&"items", true)
+	if mesh:
+		var interaction_box = BoxMesh.new()
+		var bounds : AABB = mesh.get_aabb()
+		interaction_box.size = bounds.size * 1.1
+		VisualInteractionBox.position = bounds.get_center()
+		VisualInteractionBox.mesh = interaction_box
+		VisualInteractionBox.material_override = GameGlobals.interaction_material
+		
+func _process(_delta: float) -> void:
+	if interacting == true:
+		VisualInteractionBox.show()
+		interacting = false
+	else:
+		VisualInteractionBox.hide()
 
 @rpc("any_peer","call_local")
 func pickup(entity):

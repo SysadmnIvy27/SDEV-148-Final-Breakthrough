@@ -18,6 +18,8 @@ extends CharacterBody3D
 @export var lock_interaction = false
 @export var local_setup_complete = false
 @export var inventory_manager : GameInventoryManager
+@export var interaction_manager : GameInteractionManager
+@export var reference_retriver : WorldReferenceReconstructor
 @export var player_id: int = 1:
 	set(value):
 		player_id = value

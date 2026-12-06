@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://cdnc07qeqdnyv"]
 
+[ext_resource type="Material" uid="uid://bhsay0642iryv" path="res://assets/materials/steel.tres" id="1_tao2l"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_015eo"]
 resource_name = "material_0"
 transparency = 2
@@ -120,6 +122,7 @@ data = PackedVector3Array(0.5, 0.5, -0.5, 0.5, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -1)
 ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_yknyy")
+surface_material_override/0 = ExtResource("1_tao2l")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="blockbench_export/floor" unique_id=1673857232]
 
@@ -130,6 +133,7 @@ shape = SubResource("ConcavePolygonShape3D_y418u")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 1)
 ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_y1mua")
+surface_material_override/0 = ExtResource("1_tao2l")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="blockbench_export/floor-wall" unique_id=488725990]
 
@@ -140,6 +144,7 @@ shape = SubResource("ConcavePolygonShape3D_tao2l")
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -1, 0.5, -1)
 ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_d2vrf")
+surface_material_override/0 = ExtResource("1_tao2l")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="blockbench_export/corner" unique_id=1167394438]
 

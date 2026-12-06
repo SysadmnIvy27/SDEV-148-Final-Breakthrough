@@ -55,20 +55,20 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="DebugItem" type="RigidBody3D" unique_id=772286676 groups=["items"]]
+[node name="DebugItem" type="RigidBody3D" unique_id=772286676 node_paths=PackedStringArray("mesh") groups=["items"]]
 mass = 0.2
 script = ExtResource("1_8j6jw")
 resource = ExtResource("2_i1lbj")
+mesh = NodePath("root/mesh")
 
 [node name="root" type="Node3D" parent="." unique_id=559397626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.046875, 0)
 
 [node name="mesh" type="MeshInstance3D" parent="root" unique_id=2144260269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
 mesh = SubResource("ArrayMesh_tkja4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1297576607 groups=["items"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31162995, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_fm1sj")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1090075325]

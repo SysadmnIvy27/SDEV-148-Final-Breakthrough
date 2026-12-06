@@ -4,5 +4,12 @@
 
 [resource]
 script = ExtResource("1_jd0aw")
-result_item = "debug_item"
+result_items = [{
+"amount": 1,
+"item_id": "debug_item"
+}]
+crafting_items = [{
+"amount": 5,
+"item_id": "iron_ingot"
+}]
 metadata/_custom_type_script = "uid://c1bqh5sfq033n"

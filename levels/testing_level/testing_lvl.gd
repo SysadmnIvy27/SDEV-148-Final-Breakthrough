@@ -16,12 +16,15 @@ var num_players : int
 @export var game_type : String
 @onready var multiplayer_spawner_players: MultiplayerSpawner = $MultiplayerSpawnerPlayers
 @onready var world_spawn_manager: WorldSpawnManager = $Game_Managers/world_spawn_manager
+@onready var game_interaction_manager: GameInteractionManager = $Game_Managers/game_interaction_manager
+@onready var reference_reconstructor: WorldReferenceReconstructor = $Game_Managers/reference_reconstructor
 
 signal return_to_menu
 signal quit
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	ReferenceTracker.reference_reconstructor = reference_reconstructor
 	add_spawnable_items() # adds items from autoload registry to multiplayer spawners
 	if multiplayer.is_server():
 		game_info = {"GameType" : game_type, "max_players" : max_players, "current_players" : num_players}
@@ -68,6 +71,7 @@ func add_player(id : int, marker : Marker3D = null):
 	var player : Player = Player_scene.instantiate()
 	player.name = str(id)
 	player.inventory_manager = inventory_manager
+	player.interaction_manager = game_interaction_manager
 	player.player_id = id
 	player.global_transform = marker.global_transform
 	player.server_controlling = true
@@ -117,9 +121,11 @@ func client_side_setup():
 			if child.name.to_int() == multiplayer.get_unique_id():
 				print("found player on peer: " + str(multiplayer.get_unique_id()))
 				child_found = true
+				child = child as Player
 				if child.name.to_int() == 1:
 					child.hud.save_game.connect(world_save_manager.save_world)
 					child.hud.admin_menu.spawn_item.connect(world_spawn_manager.admin_request_spawn)
+				child.reference_retriver = reference_reconstructor
 				child.hud.exit_to_main.connect(exit_game)
 				child.hud.quit_to_desk.connect(quit_game)
 				child.local_setup_complete = true

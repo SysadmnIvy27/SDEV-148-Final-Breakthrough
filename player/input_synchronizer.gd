@@ -6,18 +6,20 @@ extends MultiplayerSynchronizer
 @export var sprinting : bool
 @export var player_first_load : bool = false
 @export var camera : Camera3D
-@export var player : Node
+@export var player : Player
 @export var neck : Node3D
 @export var interact_ray : RayCast3D
 @export var color_rect: ColorRect
 @export var helper_label : Label
 @export var inventory_controller : Node
 @export var inventory_manager : GameInventoryManager
+var current_camera : Camera3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if get_multiplayer_authority() == multiplayer.get_unique_id(): #
 		camera.make_current()
+		current_camera = camera
 		if !player_first_load:
 			color_rect.show()
 			var load_tween = get_tree().create_tween()
@@ -30,9 +32,9 @@ func _ready() -> void:
 		color_rect.hide()
 		helper_label.hide()
 	
-	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	helper_label.hide()
 	if player.lock_movement: return
 	motion = Input.get_vector("left", "right", "forward", "backward").normalized()
 	if Input.is_action_just_pressed("jump"):
@@ -44,12 +46,22 @@ func _process(_delta: float) -> void:
 	if interact_ray.is_colliding() and interact_ray.get_collider().is_in_group("items"):
 		helper_label.text = "Press LMB to pick up: " + Itemregistry.item_dict[interact_ray.get_collider().resource.item_name]["display_name"] + " " + "(" + str(interact_ray.get_collider().amount) + ")"
 		helper_label.show()
+		interact_ray.get_collider().interacting = true
 		if Input.is_action_just_pressed("interact"):
 			var entity_name : String = interact_ray.get_collider().name
 			if multiplayer.is_server():
 				pickup_request(entity_name)
 			else:
 				pickup_request.rpc_id(1,entity_name)
+	elif interact_ray.is_colliding() and interact_ray.get_collider().is_in_group("consoles"):
+		helper_label.text = interact_ray.get_collider().helper_text
+		helper_label.show()
+		if Input.is_action_just_pressed("interact"):
+			var entity = interact_ray.get_collider()
+			if multiplayer.is_server():
+				interaction_request(entity.name)
+			else:
+				interaction_request.rpc_id(1, entity.name)
 	else:
 		helper_label.hide()
 	
@@ -75,3 +87,19 @@ func sprint():
 func pickup_request(entity_name : String):
 	print("Item call")
 	inventory_manager.pickup_entity(entity_name, player)
+
+@rpc("any_peer")
+func interaction_request(entity : String):
+	print("Interacting with: " + entity)
+	player.interaction_manager.request_interaction(player.name, entity)
+
+@rpc("any_peer")
+func swap_camera(Name, type):
+	var new_camera = player.reference_retriver.request_reference(Name, type).camera
+	new_camera.make_current()
+	current_camera = new_camera
+
+@rpc("any_peer")
+func reset_camera():
+	camera.make_current()
+	current_camera = camera

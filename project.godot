@@ -20,6 +20,8 @@ config/icon="res://icon.svg"
 Itemregistry="*uid://dqwuwfdl50w88"
 GameGlobals="*uid://blrs545d7a1pv"
 SaveManager="*uid://djyqhkvu1ts68"
+Reciperegistry="*uid://48soys2ja2ov"
+ReferenceTracker="*uid://bivht6xiqp3lo"
 
 [display]
 
@@ -35,6 +37,7 @@ project/assembly_name="Deep Space- Breakthrough"
 
 items=""
 persistent=""
+consoles=""
 
 [input]
 

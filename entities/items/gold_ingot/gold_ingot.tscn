@@ -43,8 +43,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_n6hpw")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g57yf"]
-size = Vector3(0.6, 0.2, 0.2)
+[sub_resource type="BoxShape3D" id="BoxShape3D_y4uca"]
+size = Vector3(0.625, 0.125, 0.25)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_x2qal"]
 properties/0/path = NodePath(".:position")
@@ -54,20 +54,20 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="gold_ingot" type="RigidBody3D" unique_id=136160313]
+[node name="gold_ingot" type="RigidBody3D" unique_id=136160313 node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_g57yf")
 resource = ExtResource("2_y4uca")
+mesh = NodePath("mesh/mesh")
 
 [node name="mesh" type="Node3D" parent="." unique_id=300881266]
 
 [node name="mesh" type="MeshInstance3D" parent="mesh" unique_id=1235406322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
 mesh = SubResource("ArrayMesh_ibbkl")
 surface_material_override/0 = ExtResource("1_0oqww")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1176433403]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.050000004, 0)
-shape = SubResource("BoxShape3D_g57yf")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_y4uca")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1618993035]
 replication_config = SubResource("SceneReplicationConfig_x2qal")

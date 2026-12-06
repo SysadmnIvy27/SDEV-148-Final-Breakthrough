@@ -1,0 +1,66 @@
+[gd_scene format=4 uid="uid://bjg1td7c2pcer"]
+
+[ext_resource type="Script" uid="uid://3mb1qtk180xt" path="res://entities/consoles/weapon_console.gd" id="1_m0ug0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnsnd"]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_naek4"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.4375, -0.375, 1, 1.5625, 0.75),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAACAAMABQACAAQABQAAAAIABAADAAYABgAFAAQABwAAAAUABgAHAAUABgAIAAcABwAIAAAABgADAAgAAAAJAAEACAAJAAAAAQAKAAMACgAIAAMACQAKAAEACgALAAgACAALAAkACQALAAoA"),
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("//8TrgAAAAD//wAA//8AAP//o3D//wAAAACjcP//AAD//xOu//8AAP////8AAAAAAAATrv//AAAAAP//AAAAAAAAE64AAAAA//8AAAAAAAAAAAAA//8AAAAAAAAAAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_eimyj"]
+resource_name = "blockbench_export_mesh"
+_surfaces = [{
+"aabb": AABB(-0.5, -0.4375, -0.375, 1, 1.5625, 0.75),
+"attribute_data": PackedByteArray("d/j/f/9/Erv/f/9/d/gSu3f4Erv/f/9/d/j/f/9/Erv/fyb2d/j/f3f4Jvb/f/9/d/gm9v9//393+P9//38m9nf4Erv/f/9/d/j/f/9/Ert3+P9//38Su/9//393+BK7d/j///9/Jvb/f///d/gm9v///393+Cb2//8m9nf4/3//fyZ2d/j/f3f4Jnb/f/9/eHgm9v9//394eP9//38m9g=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"material": SubResource("StandardMaterial3D_hnsnd"),
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(2.125, 2.1666667, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("//8TrgAAbcD//wAA//9UwP//o3D//ybC//8AAAAA/78AAAAA//9UwAAAE64AAG3AAACjcP//JsIAAAAAAAD/vwAAE67//wqo/////wAACqj//xOu//8KqAAA//8AAAqo//8AAAAA/78AAAAA////v///AAD///+/AAAAAAAA/7///wAA//8AgAAAo3D//wCA//+jcP//AIAAAAAA//8AgAAAE64AAP////8AAAAA/////xOuAAD//wAAAAAAAP////8Trv///n8AAKNw///+fwAAE67///5///+jcP///n//////AACqKv//o3D//6oq//8Trv//qir//xOuAACqKgAA//8AAAAA//8TrgAAAAD/////AAAAAAAAE64AAAAAAAATrv//qioAABOuAACqKgAA//8AAKoqAACjcP//qioWavQKYGzPCfJWhhT/fwAAMHZg7At1Fup4a/HW/3///////3////9/////f////38AAP9/AAD/fwAA/38AAP9//3////9/////f////3////9/////f////3////9/////f////3////9/////f///qiqqKqoqqiqqKqoqqiqqKv///3////9/////f////39UVaqqVFWqqlRVqqpUVaqq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_naek4")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pt024"]
+size = Vector3(1, 1.5625, 0.75)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pt024"]
+properties/0/path = NodePath(".:locked")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="WeaponConsole" type="StaticBody3D" unique_id=1194587563 groups=["consoles"]]
+script = ExtResource("1_m0ug0")
+
+[node name="model" type="Node3D" parent="." unique_id=996563778]
+
+[node name="console" type="MeshInstance3D" parent="model" unique_id=1145211208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4375, -0.125)
+mesh = SubResource("ArrayMesh_eimyj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1195170406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78125, -0.125)
+shape = SubResource("BoxShape3D_pt024")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1740731115]
+replication_config = SubResource("SceneReplicationConfig_pt024")
