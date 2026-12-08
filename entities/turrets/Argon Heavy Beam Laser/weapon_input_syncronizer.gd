@@ -9,6 +9,7 @@ extends MultiplayerSynchronizer
 @export var horizontal_limits : Vector2i
 @export var vertical_limits : Vector2i
 @export var shoot_ray : RayCast3D
+@export var aim_spring : SpringArm3D
 @export var lock = true
 
 # Called when the node enters the scene tree for the first time.
@@ -18,14 +19,22 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if owner_weapon.Console.controlling_player == null or lock or get_multiplayer_authority() != multiplayer.get_unique_id(): return
+	if owner_weapon.Console.controlling_player == null or lock or get_multiplayer_authority() != multiplayer.get_unique_id(): 
+		# runs on server side or when not in use
+		aim_spring.hide()
+		return
+	# runs on client side
 	horizontal_mesh_joint.rotation.x = horizontal_joint.rotation.x
 	vertical_mesh_joint.rotation.z = vertical_joint.rotation.z
-	if Input.is_action_just_pressed("escape"):
+	if Input.is_action_just_pressed("escape") and GameGlobals.mouse_is_controling == false:
 		print("Escaping")
 		if !multiplayer.is_server():
 			owner_weapon.deactivate.rpc_id(1)
 		owner_weapon.deactivate()
+	if shoot_ray.is_colliding():
+		aim_spring.show()
+	else:
+		aim_spring.hide()
 
 func _input(event: InputEvent) -> void:
 	if owner_weapon.Console.controlling_player == null or lock or get_multiplayer_authority() != multiplayer.get_unique_id(): return

@@ -5,7 +5,7 @@ extends StaticBody3D
 @export var commanded_weapon : BaseControlableWeapon
 @export var controlling_player : Player
 @export var locked : bool = false
-var helper_text : String
+@export var helper_text : String
 var camera : Camera3D
 
 # Called when the node enters the scene tree for the first time.
