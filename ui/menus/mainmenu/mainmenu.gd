@@ -35,7 +35,7 @@ var listen_peer = PacketPeerUDP.new()
 var ip_address = "127.0.0.1"
 var game_port : int = 42069
 var listen_port : int = 6981
-var max_clients : int = 4
+var max_clients : int = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
