@@ -96,7 +96,7 @@ spawn_path = NodePath("../Spawned_Nodes")
 spawn_path = NodePath("../Spawned_Nodes")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1273134191]
-transform = Transform3D(-0.8660254, -0.43301275, 0.25000003, 4.4703484e-08, 0.4999999, 0.86602545, -0.49999994, 0.75, -0.4330127, 0, 25.486023, 0)
+transform = Transform3D(-0.86602545, -0.43301263, 0.24999999, 4.4703487e-08, 0.4999999, 0.8660255, -0.49999997, 0.75000006, -0.43301263, 0, 6.8642178, 0)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1639716633]

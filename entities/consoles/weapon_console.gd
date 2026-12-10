@@ -17,7 +17,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	if locked and controlling_player.is_inside_tree():
+		helper_text = "Controlled by: " + controlling_player.name
+	else:
+		helper_text = "Control: " + commanded_weapon.weapon_name
 
 @rpc("any_peer")
 func interact(entity_name : String):
