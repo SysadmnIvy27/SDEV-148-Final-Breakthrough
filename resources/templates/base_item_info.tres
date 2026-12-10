@@ -1,4 +1,4 @@
-[gd_resource type="Resource" format=3 uid="uid://bhdl3aowtsits"]
+[gd_resource type="Resource" script_class="BaseItemInfo" format=3 uid="uid://bhdl3aowtsits"]
 
 [ext_resource type="Script" uid="uid://d20c57gldg1ge" path="res://scripts/resource_scripts/base_item_info.gd" id="1_pqprm"]
 
