@@ -4,11 +4,9 @@
 
 [resource]
 script = ExtResource("1_jd0aw")
-result_items = [{
-"amount": 1,
-"item_id": "debug_item"
-}]
-crafting_items = [{
+produced_item = "debug_item"
+produced_quantity = 1
+required_items = [{
 "amount": 5,
 "item_id": "iron_ingot"
 }]

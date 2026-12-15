@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://cxxq083hc54mt" path="res://scripts/managers/game_interaction_manager.gd" id="5_4i1kj"]
 [ext_resource type="Script" uid="uid://rfpfiqf1dmbq" path="res://scripts/managers/reference_reconstructor.gd" id="6_5n7sp"]
 [ext_resource type="MeshLibrary" uid="uid://drurqr0fjfbgg" path="res://assets/models/mesh_libraries/primative_tiles.tres" id="6_og06d"]
-[ext_resource type="PackedScene" uid="uid://bjg1td7c2pcer" path="res://entities/consoles/weapon_console.tscn" id="7_8kpep"]
+[ext_resource type="PackedScene" uid="uid://bjg1td7c2pcer" path="res://entities/consoles/weapon_console/weapon_console.tscn" id="7_8kpep"]
 [ext_resource type="PackedScene" uid="uid://c0ani28ucimjs" path="res://entities/turrets/Argon Heavy Beam Laser/argon_laser.tscn" id="8_4rh1w"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_og06d"]

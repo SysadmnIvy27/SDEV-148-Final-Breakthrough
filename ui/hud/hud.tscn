@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drc7ytux013te"]
 
 [ext_resource type="Script" uid="uid://dklt0e26pbcxi" path="res://ui/hud/hud.gd" id="1_xmswo"]
-[ext_resource type="PackedScene" uid="uid://bfxqryocya3ko" path="res://ui/console/console.tscn" id="2_4d6w6"]
+[ext_resource type="PackedScene" uid="uid://bfxqryocya3ko" path="res://ui/player_console/console.tscn" id="2_4d6w6"]
 [ext_resource type="PackedScene" uid="uid://slgjxq037764" path="res://ui/admin_menu/admin_menu.tscn" id="3_e0nub"]
 
 [node name="Hud" type="Control" unique_id=1449786037]

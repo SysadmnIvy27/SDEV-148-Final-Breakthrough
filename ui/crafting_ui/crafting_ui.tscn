@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://brdxxse8ix4j7"]
+
+[ext_resource type="Script" uid="uid://dmumc8kwb6r78" path="res://ui/crafting_ui/crafting_ui.gd" id="1_ldksa"]
+[ext_resource type="PackedScene" uid="uid://btefutdnmoklg" path="res://ui/inventory/inventory.tscn" id="2_vr5kv"]
+[ext_resource type="Texture2D" uid="uid://bom53lavu1oae" path="res://icon.svg" id="3_vr5kv"]
+
+[node name="CraftingUi" type="Control" unique_id=552292928]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ldksa")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1649441363]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Inventory_Area" type="MarginContainer" parent="HBoxContainer" unique_id=735026511]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Inventory_Area" unique_id=1507899920]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer/Inventory_Area/VBoxContainer" unique_id=1818521588]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+item_count = 2
+popup/item_0/text = "Ship Inventory"
+popup/item_0/id = 0
+popup/item_1/text = "Player Inventory"
+popup/item_1/id = 1
+
+[node name="Inventory" parent="HBoxContainer/Inventory_Area/VBoxContainer" unique_id=1044404444 instance=ExtResource("2_vr5kv")]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="Crafting_Area" type="MarginContainer" parent="HBoxContainer" unique_id=869772229]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/Crafting_Area" unique_id=838181842]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Crafting_Area/CenterContainer" unique_id=1916005075]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer" unique_id=1898773691]
+layout_mode = 2
+texture = ExtResource("3_vr5kv")
+
+[node name="Required_Items" type="HFlowContainer" parent="HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer" unique_id=2110671742]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer" unique_id=1070445235]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer" unique_id=1791342258]
+layout_mode = 2
+text = "Craft"
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=2093648516]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/MarginContainer" unique_id=889816653]
+layout_mode = 2
+
+[node name="recipes" type="ItemList" parent="HBoxContainer/MarginContainer/ScrollContainer" unique_id=2001774731]
+layout_mode = 2

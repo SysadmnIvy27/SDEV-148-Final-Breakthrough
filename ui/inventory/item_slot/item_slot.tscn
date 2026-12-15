@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://doq5ykdsndj88"]
+
+[ext_resource type="Script" uid="uid://bkd2ei4lihqgh" path="res://ui/inventory/item_slot/item_slot.gd" id="1_e7xr5"]
+[ext_resource type="Texture2D" uid="uid://isftmlcjyjgk" path="res://assets/textures/debug_item_icon.png" id="2_xos88"]
+
+[node name="ItemSlot" type="Button" unique_id=899037725]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 48.0
+offset_bottom = 48.0
+icon = ExtResource("2_xos88")
+icon_alignment = 1
+script = ExtResource("1_e7xr5")
+
+[node name="Label" type="Label" parent="." unique_id=1590305057]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 31.0
+offset_right = 63.0
+offset_bottom = 54.0
+text = "100"

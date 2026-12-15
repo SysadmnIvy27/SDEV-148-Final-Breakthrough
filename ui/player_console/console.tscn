@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfxqryocya3ko"]
 
-[ext_resource type="Script" uid="uid://df8y0utcyj7ss" path="res://ui/console/console.gd" id="1_634rs"]
+[ext_resource type="Script" uid="uid://df8y0utcyj7ss" path="res://ui/player_console/console.gd" id="1_634rs"]
 
 [node name="Console" type="Control" unique_id=1895677704]
 layout_mode = 3

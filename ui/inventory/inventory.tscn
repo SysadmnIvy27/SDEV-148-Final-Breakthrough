@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://btefutdnmoklg"]
+
+[ext_resource type="Script" uid="uid://dk81q6dvej2cc" path="res://ui/inventory/inventory.gd" id="1_s83yu"]
+[ext_resource type="PackedScene" uid="uid://doq5ykdsndj88" path="res://ui/inventory/item_slot/item_slot.tscn" id="2_lep46"]
+[ext_resource type="Script" uid="uid://bal27uhjywcw1" path="res://scripts/components/inventory_manager.gd" id="2_qrt2q"]
+
+[node name="Inventory" type="Control" unique_id=1044404444 node_paths=PackedStringArray("inventory_manager")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+script = ExtResource("1_s83yu")
+inventory_manager = NodePath("InventoryManager")
+slot_scene = ExtResource("2_lep46")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=530845613]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="HFlowContainer" type="HFlowContainer" parent="ScrollContainer" unique_id=61088453]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="InventoryManager" type="Node" parent="." unique_id=566452657]
+script = ExtResource("2_qrt2q")
+slots = 25
+metadata/_custom_type_script = "uid://bal27uhjywcw1"

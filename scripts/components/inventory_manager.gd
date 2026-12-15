@@ -1,3 +1,4 @@
+class_name InventoryManager
 extends Node
 
 @onready var owner_entity = get_parent()

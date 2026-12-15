@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bjg1td7c2pcer"]
 
-[ext_resource type="Script" uid="uid://3mb1qtk180xt" path="res://entities/consoles/weapon_console.gd" id="1_m0ug0"]
+[ext_resource type="Script" uid="uid://3mb1qtk180xt" path="res://entities/consoles/weapon_console/weapon_console.gd" id="1_m0ug0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnsnd"]
 resource_name = "material_0"

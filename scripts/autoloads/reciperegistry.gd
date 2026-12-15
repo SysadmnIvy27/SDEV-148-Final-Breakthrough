@@ -1,13 +1,15 @@
 extends Node
 
-var recipe_registry : Array = []
+var recipe_registry : Dictionary = {}
 const recipe_path = "res://resources/recipes/"
 
 func _ready() -> void:
 	for file in ResourceLoader.list_directory(recipe_path):
 		if file.ends_with(".tres"):
 			var resource : Recipe = load(recipe_path + file)
-			var crafting_dict = {"result_items" : resource.result_items, "crafting_items" : resource.crafting_items}
-			recipe_registry.append(crafting_dict)
+			if (resource.produced_item not in recipe_registry):
+				recipe_registry[resource.produced_item] = {}
+			var recipe = {"item_amount" : resource.produced_quantity, "byproducts" : resource.byproducts, "required_items": resource.required_items}
+			recipe_registry[resource.produced_item] = recipe
 	print("Resource Registry")
 	print(recipe_registry)
