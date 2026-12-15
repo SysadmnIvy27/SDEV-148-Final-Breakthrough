@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brdxxse8ix4j7"]
 
 [ext_resource type="Script" uid="uid://dmumc8kwb6r78" path="res://ui/crafting_ui/crafting_ui.gd" id="1_ldksa"]
+[ext_resource type="PackedScene" uid="uid://yd6l7gm002l1" path="res://ui/crafting_ui/recipe_slot/recipe_slot.tscn" id="2_4a7t6"]
 [ext_resource type="PackedScene" uid="uid://btefutdnmoklg" path="res://ui/inventory/inventory.tscn" id="2_vr5kv"]
 [ext_resource type="Texture2D" uid="uid://bom53lavu1oae" path="res://icon.svg" id="3_vr5kv"]
 
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ldksa")
+recipe_slot_scene = ExtResource("2_4a7t6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1649441363]
 layout_mode = 1
@@ -56,6 +58,15 @@ layout_mode = 2
 layout_mode = 2
 texture = ExtResource("3_vr5kv")
 
+[node name="Recieved_Items" type="HFlowContainer" parent="HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer" unique_id=1351414734]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer" unique_id=1505902009]
+layout_mode = 2
+text = "^"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Required_Items" type="HFlowContainer" parent="HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer" unique_id=2110671742]
 layout_mode = 2
 
@@ -68,9 +79,10 @@ text = "Craft"
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=2093648516]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/MarginContainer" unique_id=889816653]
 layout_mode = 2
 
-[node name="recipes" type="ItemList" parent="HBoxContainer/MarginContainer/ScrollContainer" unique_id=2001774731]
+[node name="recipes" type="HFlowContainer" parent="HBoxContainer/MarginContainer/ScrollContainer" unique_id=1646151106]
 layout_mode = 2

@@ -8,8 +8,8 @@ func _ready() -> void:
 		if file.ends_with(".tres"):
 			var resource : Recipe = load(recipe_path + file)
 			if (resource.produced_item not in recipe_registry):
-				recipe_registry[resource.produced_item] = {}
+				recipe_registry[resource.produced_item] = []
 			var recipe = {"item_amount" : resource.produced_quantity, "byproducts" : resource.byproducts, "required_items": resource.required_items}
-			recipe_registry[resource.produced_item] = recipe
+			recipe_registry[resource.produced_item].append(recipe)
 	print("Resource Registry")
 	print(recipe_registry)
