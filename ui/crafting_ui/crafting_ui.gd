@@ -91,3 +91,4 @@ func _on_craft_button_pressed() -> void:
 		inventory.reset()
 	craft_button.disabled = false
 	spin_box.editable = true
+	prevalidate_craft(int(spin_box.value))
