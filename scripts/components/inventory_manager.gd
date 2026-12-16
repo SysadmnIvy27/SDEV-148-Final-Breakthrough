@@ -45,3 +45,11 @@ func add_item(item : Node) -> bool:
 	if debug:
 		print(inventory)
 	return false
+
+func get_total_items(item_name : String) -> int:
+	var item_amount : int = 0
+	for slot in inventory:
+		if inventory[slot]["item"] == item_name:
+			item_amount += inventory[slot]["amount"]
+	return item_amount
+		

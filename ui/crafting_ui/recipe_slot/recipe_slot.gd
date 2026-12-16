@@ -12,11 +12,11 @@ extends Button
 signal show_recipe
 
 func _ready() -> void:
-	pass
+	refresh()
 
 func refresh():
 	recipe_slot.icon = Itemregistry.item_dict[item]["texture"]
-	amount_label.text = str(amount_label)
+	amount_label.text = str(amount)
 
 func _on_pressed() -> void:
 	show_recipe.emit(self)
