@@ -9,5 +9,11 @@ produced_quantity = 5
 required_items = [{
 "amount": 5,
 "item_id": "copper_ingot"
+}, {
+"amount": 15,
+"item_id": "gold_ingot"
+}, {
+"amount": 25,
+"item_id": "iron_ingot"
 }]
 metadata/_custom_type_script = "uid://c1bqh5sfq033n"

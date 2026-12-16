@@ -21,7 +21,7 @@ func _process(_delta: float) -> void:
 func refresh():
 	amount_label.remove_theme_color_override("font_color")
 	if (inv_amount >= (base_amount * requested_amount)):
-		amount_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
+		amount_label.add_theme_color_override("font_color", Color(0.0, 1.0, 0.0, 1.0))
 	else:
 		amount_label.add_theme_color_override("font_color", Color(1.0, 0.0, 0.0, 1.0))
 	amount_label.text = str(inv_amount) + "/" + str(base_amount * requested_amount)

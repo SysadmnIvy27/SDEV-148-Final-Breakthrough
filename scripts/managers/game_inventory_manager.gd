@@ -20,7 +20,7 @@ func pickup_entity(entity_name : String, target_entity : Node):
 		if child.name == entity_name:
 			entity = child
 	if entity.is_inside_tree() and entity.is_in_group("items"):
-		var item_collected = target_entity.inventory_controller.add_item(entity)
+		var item_collected = target_entity.inventory_controller.add_node_item(entity)
 		if item_collected:
 			entity.queue_free()
 			await entity.tree_exited

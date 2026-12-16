@@ -16,7 +16,11 @@ func _process(_delta: float) -> void:
 	pass
 
 func reset():
+	for child in inventory_area.get_children():
+		child.queue_free()
 	for inv_slot in inventory_manager.inventory:
-		var slot = slot_scene.instantiate()
+		var slot : ItemSlot = slot_scene.instantiate()
+		slot.item = inventory_manager.inventory[inv_slot]["item"]
+		slot.amount = inventory_manager.inventory[inv_slot]["amount"]
 		inventory_area.add_child(slot)
 		
