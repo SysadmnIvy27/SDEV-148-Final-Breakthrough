@@ -5,8 +5,8 @@ extends Node
 @export var slots = 8
 @export var debug = false
 @export var debug_items = false
-@export var inventory = {}
-var debug_array = [{ "item_id": "iron_ingot", "amount": 100 },{ "item_id": "copper_ingot", "amount": 100 },{ "item_id": "gold_ingot", "amount": 100 }]
+@export var inventory : Dictionary = {}
+var debug_array = [{ "item_id": "iron_ore", "amount": 500 },{ "item_id": "copper_ore", "amount": 500 },{ "item_id": "gold_ore", "amount": 500 }]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

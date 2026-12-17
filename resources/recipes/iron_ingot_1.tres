@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://dn26dkxrwbwal"]
+
+[ext_resource type="Script" uid="uid://c1bqh5sfq033n" path="res://scripts/resource_scripts/recipe.gd" id="1_qh6pk"]
+
+[resource]
+script = ExtResource("1_qh6pk")
+produced_item = "iron_ingot"
+produced_quantity = 1
+required_items = [{
+"amount": 5,
+"item_id": "iron_ore"
+}]
+metadata/_custom_type_script = "uid://c1bqh5sfq033n"

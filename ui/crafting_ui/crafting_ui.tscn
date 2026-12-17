@@ -97,10 +97,20 @@ text = "Craft"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/MarginContainer" unique_id=889816653]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer" unique_id=1147918057]
 layout_mode = 2
 
-[node name="recipes" type="HFlowContainer" parent="HBoxContainer/MarginContainer/ScrollContainer" unique_id=1646151106]
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=1969508528]
+layout_mode = 2
+text = "Recipies"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=889816653]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="recipes" type="HFlowContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1646151106]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

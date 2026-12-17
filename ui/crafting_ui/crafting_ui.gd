@@ -9,7 +9,7 @@ extends Control
 @onready var spin_box: SpinBox = $HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer/SpinBox
 @onready var craft_button: Button = $HBoxContainer/Crafting_Area/CenterContainer/VBoxContainer/Craft_button
 
-@onready var recipes: HFlowContainer = $HBoxContainer/MarginContainer/ScrollContainer/recipes
+@onready var recipes: HFlowContainer = $HBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/recipes
 
 @export var recipe_slot_scene : PackedScene
 @export var material_slot_scene : PackedScene

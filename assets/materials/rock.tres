@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xdxw1n34flgl"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6twp4"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qcifc"]
+noise = SubResource("FastNoiseLite_6twp4")
+
+[resource]
+albedo_color = Color(0.38170326, 0.38170323, 0.38170323, 1)
+metallic = 0.34
+metallic_specular = 0.0
+roughness = 0.41
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_qcifc")

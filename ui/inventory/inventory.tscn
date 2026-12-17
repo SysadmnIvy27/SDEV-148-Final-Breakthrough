@@ -34,6 +34,5 @@ size_flags_vertical = 3
 [node name="InventoryManager" type="Node" parent="." unique_id=566452657]
 script = ExtResource("2_qrt2q")
 slots = 25
-debug = true
 debug_items = true
 metadata/_custom_type_script = "uid://bal27uhjywcw1"

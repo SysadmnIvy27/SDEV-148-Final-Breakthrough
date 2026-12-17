@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://bi2l301dnqulb"]
+
+[ext_resource type="Script" uid="uid://c1bqh5sfq033n" path="res://scripts/resource_scripts/recipe.gd" id="1_atg4p"]
+
+[resource]
+script = ExtResource("1_atg4p")
+produced_item = "gold_ingot"
+produced_quantity = 1
+required_items = [{
+"amount": 5,
+"item_id": "gold_ore"
+}]
+metadata/_custom_type_script = "uid://c1bqh5sfq033n"
