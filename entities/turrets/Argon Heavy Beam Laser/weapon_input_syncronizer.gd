@@ -57,6 +57,8 @@ func _process(_delta: float) -> void:
 		var entity = shoot_ray.get_collider()
 		if entity.is_in_group("asteroids"):
 			entity = entity as Asteroid
+			type_label.show()
+			amount_label.show()
 			type_label.text = "Contains: " + str(entity.contained_ores)
 			amount_label.text = "Current Ore: " + str(entity.current_ore)
 			if Input.is_action_just_pressed("interact") and not is_cooldown:
