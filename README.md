@@ -3,38 +3,31 @@
 - Explore space
 - Mine asteroids
 - Craft supplies
-- Fullfill contracts
 
 ### Project Requirements
 - [x] Main menu
 - [x] New Game
 - [x] Quit
 - [x] Player movement
-- [ ] scripted gameplay loop
-- [ ] 2 external visual assets
-- [ ] 2 CC audio assets
-- [ ] Gameplay UI
-- [ ] 30+ seconds playable (bug free)
-- [ ] Design document updated
+- [x] scripted gameplay loop
+- [x] 2 external visual assets
+- [x] 2 CC audio assets
+- [x] Gameplay UI
+- [x] 30+ seconds playable (bug free)
+- [x] Design document updated
 
 ## Roadmap / Systems (to add, in order of priority):
 - [x] Item database
 - [x] Saveload system (Basic)
-- [ ] Inventory system (graphical portion)
-- [ ] Storage (ship inventory)
-- [ ] Asteroid system
-- [ ] Point defense system (Argon Lasers)
-- [ ] Ui
+- [x] Inventory system (graphical portion)
+- [x] Storage (ship inventory)
+- [x] Asteroid system
+- [x] Point defense system (Argon Lasers)
+- [x] Ui
 - [ ] Requirements system / Quest system
-- [ ] Lighting
-- [ ] Crafting
+- [x] Lighting
+- [x] Crafting
 - [ ] Energy
 - [ ] Oxygen
 - [ ] Health
 - [ ] Hunger?
-- [ ] Goal? (sort of done)
-
-## Ideas
-- debug items (target, various controllable markers)
-- upgrades / tech tree / skill tree
-- Argon lasers: lite fire mode = minimal energy use, slow, efficent, high power mode = instant asteroid destruction, fast, decent recharge time, inefficent (-20 to -40 % yield)

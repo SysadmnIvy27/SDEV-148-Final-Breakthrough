@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://crlggfb4ii0g4" path="res://entities/turrets/Argon Heavy Beam Laser/argon_laser.gd" id="1_lsgwl"]
 [ext_resource type="Material" uid="uid://ca1j4iie25ymr" path="res://assets/materials/copper.tres" id="2_lsgwl"]
 [ext_resource type="Script" uid="uid://dv3xv8q6x6jij" path="res://entities/turrets/Argon Heavy Beam Laser/weapon_input_syncronizer.gd" id="4_upnmk"]
+[ext_resource type="Texture2D" uid="uid://bom53lavu1oae" path="res://icon.svg" id="5_bsqnn"]
+[ext_resource type="AudioStream" uid="uid://cc2581e2ckr56" path="res://assets/sounds/laser.ogg" id="6_sodh1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fblqp"]
 resource_name = "material_0"
@@ -470,7 +472,7 @@ horizontal_joint = NodePath("../laser_h")
 vertical_joint = NodePath("../laser_h/laser_v")
 horizontal_mesh_joint = NodePath("../model/laser")
 vertical_mesh_joint = NodePath("../model/laser")
-horizontal_limits = Vector2i(50, -50)
+horizontal_limits = Vector2i(55, -55)
 vertical_limits = Vector2i(50, -50)
 shoot_ray = NodePath("../laser_h/laser_v/RayCast3D")
 aim_spring = NodePath("../laser_h/laser_v/SpringArm3D")
@@ -484,6 +486,63 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="FireMode" type="Label" parent="Weapon_Hud" unique_id=1135434189]
-layout_mode = 0
+layout_mode = 1
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="InfoLabel" type="Label" parent="Weapon_Hud" unique_id=66394316]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+text = "Press Shift to swap fire modes"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Weapon_Hud" unique_id=399028540]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="TargetRange" type="Label" parent="Weapon_Hud/VBoxContainer" unique_id=618803498]
+layout_mode = 2
+
+[node name="TypeLabel" type="Label" parent="Weapon_Hud/VBoxContainer" unique_id=1550986817]
+layout_mode = 2
+
+[node name="AmountLabel" type="Label" parent="Weapon_Hud/VBoxContainer" unique_id=1395694036]
+layout_mode = 2
+
+[node name="Cooldown_UI" type="HBoxContainer" parent="Weapon_Hud" unique_id=1279357378]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Weapon_Hud/Cooldown_UI" unique_id=265448747]
+layout_mode = 2
+text = "Recharging..."
+
+[node name="ProgressBar" type="TextureProgressBar" parent="Weapon_Hud/Cooldown_UI" unique_id=1792928958]
+layout_mode = 2
+fill_mode = 4
+texture_progress = ExtResource("5_bsqnn")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=795587389]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=890633859]
+stream = ExtResource("6_sodh1")
+pitch_scale = 4.0
+
+[connection signal="timeout" from="Cooldown" to="WeaponInputSyncronizer" method="_on_cooldown_timeout"]
