@@ -17,6 +17,7 @@ extends CharacterBody3D
 @export var lock_movement = false
 @export var lock_interaction = false
 @export var local_setup_complete = false
+@export var hud_lock : bool = false
 @export var inventory_manager : GameInventoryManager
 @export var interaction_manager : GameInteractionManager
 @export var reference_retriver : WorldReferenceReconstructor
@@ -62,14 +63,13 @@ func apply_input(delta):
 		current_speed = walk_speed
 	#if not chest_ray.is_colliding() and step_ray.is_colliding() and Input.is_action_pressed("forward") and not lock_movement:
 	#	position.y += 1
-	if is_on_floor() and not lock_movement:
-		if motion:
+	if is_on_floor():
+		if motion and not lock_movement:
 			velocity.x = dir.x * current_speed
 			velocity.z = dir.z * current_speed
 		else:
 			velocity.x = move_toward(velocity.x, 0, deceleration)
 			velocity.z = move_toward(velocity.z, 0, deceleration)
-	
 	move_and_slide()
 
 @rpc("call_local")

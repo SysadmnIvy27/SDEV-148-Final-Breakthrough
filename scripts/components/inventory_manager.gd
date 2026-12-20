@@ -8,6 +8,8 @@ extends Node
 @export var inventory : Dictionary = {}
 var debug_array = [{ "item_id": "iron_ore", "amount": 500 },{ "item_id": "copper_ore", "amount": 500 },{ "item_id": "gold_ore", "amount": 500 }]
 
+signal inv_updated
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# inventory setup
@@ -37,6 +39,7 @@ func add_node_item(item : Node) -> bool:
 				added_item = true
 				if debug:
 					print(inventory)
+				update()
 				return true
 		if not added_item:
 			for slot in inventory:
@@ -45,10 +48,12 @@ func add_node_item(item : Node) -> bool:
 					inventory[slot]["amount"] += item.amount
 					if debug:
 						print(inventory)
+					update()
 					return true
 	print("Inventory full")
 	if debug:
 		print(inventory)
+	update()
 	return false
 	
 func add_data_item(item_id : String, item_amount : int):
@@ -60,6 +65,7 @@ func add_data_item(item_id : String, item_amount : int):
 				added_item = true
 				if debug:
 					print(inventory)
+				update()
 				return true
 		if not added_item:
 			for slot in inventory:
@@ -68,10 +74,12 @@ func add_data_item(item_id : String, item_amount : int):
 					inventory[slot]["amount"] += item_amount
 					if debug:
 						print(inventory)
+					update()
 					return true
 	print("Inventory full")
 	if debug:
 		print(inventory)
+	update()
 	return false
 	
 func remove_items(items : Array):
@@ -86,6 +94,7 @@ func remove_items(items : Array):
 					requested_num = absi(inventory[slot]["amount"] - requested_num)
 					inventory[slot]["item"] = ""
 					inventory[slot]["amount"] = 0
+	update()
 
 func get_total_items(item_name : String) -> int:
 	var item_amount : int = 0
@@ -94,3 +103,11 @@ func get_total_items(item_name : String) -> int:
 			item_amount += inventory[slot]["amount"]
 	return item_amount
 		
+@rpc("any_peer")
+func inventory_updated():
+	inv_updated.emit()
+
+func update():
+	inventory_updated()
+	if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
+		inventory_updated.rpc()

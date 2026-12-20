@@ -8,6 +8,7 @@ extends Button
 @export var amount : int
 @export var byproducts : Array
 @export var materials : Array
+@export var data : Dictionary
 
 signal show_recipe
 

@@ -35,7 +35,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	helper_label.hide()
-	if player.lock_movement: return
+	if player.lock_movement or player.hud_lock: return
 	motion = Input.get_vector("left", "right", "forward", "backward").normalized()
 	if Input.is_action_just_pressed("jump"):
 		jump.rpc()
@@ -67,7 +67,7 @@ func _process(_delta: float) -> void:
 	
 	
 func _input(event: InputEvent) -> void:
-	if player.lock_movement: return
+	if player.lock_movement or player.hud_lock: return
 	if event is InputEventMouseMotion and GameGlobals.mouse_is_controling:
 		# mouse movement
 		neck.rotate_x(deg_to_rad(-event.relative.y * GameGlobals.mouse_sens))

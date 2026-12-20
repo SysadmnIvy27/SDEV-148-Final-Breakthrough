@@ -7,7 +7,7 @@ extends ColorRect
 @export var item : String
 @export var base_amount : int
 @export var requested_amount : int = 1
-@export var inv_amount : int
+@export var inv_amount : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

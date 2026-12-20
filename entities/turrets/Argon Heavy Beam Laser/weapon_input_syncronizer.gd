@@ -1,6 +1,7 @@
 class_name WeaponInputSyncronizer
 extends MultiplayerSynchronizer
 
+@onready var fire_mode: Label = $"../Weapon_Hud/FireMode"
 @export var owner_weapon : Node3D
 @export var horizontal_joint : Node3D
 @export var vertical_joint : Node3D
@@ -11,10 +12,11 @@ extends MultiplayerSynchronizer
 @export var shoot_ray : RayCast3D
 @export var aim_spring : SpringArm3D
 @export var lock = true
+enum firemodes {MINE, OBLITERATE}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	fire_mode.text = "Fire Mode: Mine" # Fire modes: mine, obliterate
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -44,3 +46,6 @@ func _input(event: InputEvent) -> void:
 		vertical_joint.rotate_z(deg_to_rad(event.relative.y * GameGlobals.mouse_sens))
 		vertical_joint.rotation_degrees.z = clampf(vertical_joint.rotation_degrees.z,vertical_limits.y,vertical_limits.x)
 		
+
+func change_firemode():
+	pass

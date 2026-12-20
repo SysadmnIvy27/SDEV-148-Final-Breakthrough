@@ -474,3 +474,16 @@ horizontal_limits = Vector2i(50, -50)
 vertical_limits = Vector2i(50, -50)
 shoot_ray = NodePath("../laser_h/laser_v/RayCast3D")
 aim_spring = NodePath("../laser_h/laser_v/SpringArm3D")
+
+[node name="Weapon_Hud" type="Control" parent="." unique_id=1918790534]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FireMode" type="Label" parent="Weapon_Hud" unique_id=1135434189]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

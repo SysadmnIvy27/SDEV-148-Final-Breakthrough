@@ -27,3 +27,10 @@ func request_interaction(player_id : String, entity_name : String):
 			entity.interact(ReferenceTracker.reference_reconstructor.get_player(player_id).name)
 			if int(ReferenceTracker.reference_reconstructor.get_player(player_id).name) != 1:
 				entity.interact.rpc_id(int(ReferenceTracker.reference_reconstructor.get_player(player_id).name), player_id)
+		elif entity is UIConsole:
+			entity = entity as UIConsole
+			print(player_id + " attempting to access: " + entity_name)
+			if int(ReferenceTracker.reference_reconstructor.get_player(player_id).name) == 1:
+				entity.interact(ReferenceTracker.reference_reconstructor.get_player(player_id).name)
+			else:
+				entity.interact.rpc_id(int(ReferenceTracker.reference_reconstructor.get_player(player_id).name), player_id)

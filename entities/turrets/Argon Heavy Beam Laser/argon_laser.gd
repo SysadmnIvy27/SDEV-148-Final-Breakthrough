@@ -2,10 +2,12 @@ extends BaseControlableWeapon
 
 @export var animation : AnimationPlayer
 @export var weapon_syncronizer : WeaponInputSyncronizer
+@onready var weapon_hud: Control = $Weapon_Hud
 var Console : WeaponConsole
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	weapon_hud.hide()
 	if !multiplayer.is_server():
 		camera.hide()
 	animation.play(&"closed")
@@ -27,6 +29,7 @@ func activate(player_name : String):
 	else:
 		Console.controlling_player = ReferenceTracker.reference_reconstructor.get_player(player_name)
 		weapon_syncronizer.set_multiplayer_authority(Console.controlling_player.player_id)
+		weapon_hud.show()
 
 @rpc("any_peer")
 func deactivate():
@@ -36,3 +39,4 @@ func deactivate():
 		await animation.animation_finished
 		animation.play(&"closed")
 		Console.release()
+	weapon_hud.hide()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6d0uovtcov13"]
 
 [ext_resource type="Script" uid="uid://ck724nuvbnkpi" path="res://levels/testing_level/testing_lvl.gd" id="1_8jedw"]
+[ext_resource type="Script" uid="uid://bal27uhjywcw1" path="res://scripts/components/inventory_manager.gd" id="2_0ksqs"]
 [ext_resource type="Script" uid="uid://bvuy0i3ykmo30" path="res://scripts/managers/world_save_manager.gd" id="3_fm1sj"]
 [ext_resource type="PackedScene" uid="uid://cjbd0nflwukxn" path="res://entities/cryopods/cryopod.tscn" id="3_mfuiq"]
 [ext_resource type="Script" uid="uid://7glmyuccogas" path="res://scripts/managers/game_inventory_manager.gd" id="4_8jedw"]
@@ -10,6 +11,13 @@
 [ext_resource type="MeshLibrary" uid="uid://drurqr0fjfbgg" path="res://assets/models/mesh_libraries/primative_tiles.tres" id="6_og06d"]
 [ext_resource type="PackedScene" uid="uid://bjg1td7c2pcer" path="res://entities/consoles/weapon_console/weapon_console.tscn" id="7_8kpep"]
 [ext_resource type="PackedScene" uid="uid://c0ani28ucimjs" path="res://entities/turrets/Argon Heavy Beam Laser/argon_laser.tscn" id="8_4rh1w"]
+[ext_resource type="PackedScene" uid="uid://btr6av8hby2ks" path="res://entities/consoles/ui_console/ui_console.tscn" id="10_cneir"]
+[ext_resource type="PackedScene" uid="uid://brdxxse8ix4j7" path="res://ui/crafting_ui/crafting_ui.tscn" id="11_wxmrm"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0ksqs"]
+properties/0/path = NodePath(".:inventory")
+properties/0/spawn = true
+properties/0/replication_mode = 2
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_og06d"]
 
@@ -29,6 +37,17 @@ game_type = "debug"
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1062854408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.127025, 32.473106)
 current = true
+
+[node name="Ship_Nodes" type="Node" parent="." unique_id=198716783]
+
+[node name="Ship_inv" type="Node" parent="Ship_Nodes" unique_id=732076974]
+script = ExtResource("2_0ksqs")
+debug = true
+debug_items = true
+metadata/_custom_type_script = "uid://bal27uhjywcw1"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Ship_Nodes/Ship_inv" unique_id=1263990337]
+replication_config = SubResource("SceneReplicationConfig_0ksqs")
 
 [node name="Game_Managers" type="Node" parent="." unique_id=1871300750]
 
@@ -87,6 +106,11 @@ commanded_weapon = NodePath("../../ArgonLaser")
 [node name="WeaponConsole2" parent="interactables" unique_id=1381167401 node_paths=PackedStringArray("commanded_weapon") instance=ExtResource("7_8kpep")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.16855526, 0.47601855, -2.3726332)
 commanded_weapon = NodePath("../../ArgonLaser2")
+
+[node name="UiConsole" parent="interactables" unique_id=700445909 instance=ExtResource("10_cneir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901873, 0.47732162, -2.037147)
+ui = ExtResource("11_wxmrm")
+helper_text = "Open Crafting UI"
 
 [node name="MultiplayerSpawnerPlayers" type="MultiplayerSpawner" parent="." unique_id=951398886]
 _spawnable_scenes = PackedStringArray("uid://baktb3coh6td6")

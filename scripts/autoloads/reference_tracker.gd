@@ -1,6 +1,7 @@
 extends Node
 
 @export var reference_reconstructor : WorldReferenceReconstructor
+@export var ship_inventory : InventoryManager
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

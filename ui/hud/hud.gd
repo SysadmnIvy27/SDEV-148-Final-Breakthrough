@@ -13,8 +13,9 @@ extends Control
 # spawn_menu logic
 @onready var spawn_menu: Control = $AdminMenu/spawn_menu
 # inventory logic
-@onready var inventory_menu: Control = $inventory_menu
 
+#vars
+var current_screen : Control
 
 # signals
 signal save_game
@@ -38,34 +39,44 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if owner_player.server_controlling == true: return
 	if Input.is_action_just_pressed("escape"):
-		close_all()
-		owner_player.lock_movement = true
-		escape_menu.show()
+		if current_screen:
+			owner_player.hud_lock = false
+			current_screen.queue_free()
+			current_screen = null
+		else:
+			close_all()
+			owner_player.hud_lock = true
+			escape_menu.show()
 	if Input.is_action_just_pressed("console"):
 		close_all()
-		owner_player.lock_movement = true
+		owner_player.hud_lock = true
 		GameGlobals.mouse_is_controling = false
 		console.show()
 	if Input.is_action_just_pressed("admin_menu"):
 		close_all()
-		owner_player.lock_movement = true
+		owner_player.hud_lock = true
 		GameGlobals.mouse_is_controling = false
 		admin_menu.show()
 		spawn_menu.show()
 	if Input.is_action_just_pressed("inventory"):
 		close_all()
-		owner_player.lock_movement = true
+		owner_player.hud_lock = true
 		GameGlobals.mouse_is_controling = false
-		inventory_menu.show()
 	if GameGlobals.mouse_is_controling:
 		close_all()
-		owner_player.lock_movement = false
+		owner_player.hud_lock = false
 		
 func close_all():
 	for child in get_children():
-			child.hide()
+		child.hide()
 	admin_menu.close_all()
 	
+func open_screen(screen_scene : PackedScene):
+	var screen_node : Control = screen_scene.instantiate()
+	GameGlobals.mouse_is_controling = false
+	owner_player.hud_lock = true
+	current_screen = screen_node
+	add_child(screen_node)
 
 func _on_save_button_pressed() -> void:
 	save_game.emit()

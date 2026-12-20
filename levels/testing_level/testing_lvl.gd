@@ -18,6 +18,7 @@ var num_players : int
 @onready var world_spawn_manager: WorldSpawnManager = $Game_Managers/world_spawn_manager
 @onready var game_interaction_manager: GameInteractionManager = $Game_Managers/game_interaction_manager
 @onready var reference_reconstructor: WorldReferenceReconstructor = $Game_Managers/reference_reconstructor
+@onready var ship_inv: InventoryManager = $Ship_Nodes/Ship_inv
 
 signal return_to_menu
 signal quit
@@ -25,6 +26,7 @@ signal quit
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ReferenceTracker.reference_reconstructor = reference_reconstructor
+	ReferenceTracker.ship_inventory = ship_inv
 	add_spawnable_items() # adds items from autoload registry to multiplayer spawners
 	if multiplayer.is_server():
 		game_info = {"GameType" : game_type, "max_players" : max_players, "current_players" : num_players}
@@ -126,6 +128,7 @@ func client_side_setup():
 					child.hud.save_game.connect(world_save_manager.save_world)
 					child.hud.admin_menu.spawn_item.connect(world_spawn_manager.admin_request_spawn)
 				child.reference_retriver = reference_reconstructor
+				child.inventory_manager = inventory_manager
 				child.hud.exit_to_main.connect(exit_game)
 				child.hud.quit_to_desk.connect(quit_game)
 				child.local_setup_complete = true
